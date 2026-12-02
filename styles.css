@@ -826,6 +826,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .article-meta {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
   padding: 12px 0;
@@ -836,6 +837,15 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   color: var(--ink-soft);
 }
 .article-meta strong { color: var(--ink); }
+.meta-right {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meta-sep {
+  color: var(--rule);
+}
 
 .share-row {
   display: flex;
@@ -848,25 +858,37 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   color: var(--ink-faint);
   margin-right: 2px;
 }
-.share-link {
-  display: inline-block;
-  font: 600 13px var(--sans);
+.share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   color: var(--ink-soft);
   background: #f2f2f3;
-  padding: 5px 12px;
+  padding: 0;
   border: none;
   border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
   transition: color .15s, background .15s;
 }
-.share-link:hover {
+.share-icon:hover {
   color: var(--accent);
   background: #e6ecf5;
 }
-.share-link.share-copied {
+.share-icon.share-copied {
   color: #1a7a3c;
   background: #e3f3e8;
+}
+/* "sms:" links only resolve on phones — hide the Messages icon on larger screens. */
+.share-icon[data-share="sms"] {
+  display: none;
+}
+@media (max-width: 640px) {
+  .share-icon[data-share="sms"] {
+    display: inline-flex;
+  }
 }
 
 /* Two-column layout: article content + Read next sidebar */
