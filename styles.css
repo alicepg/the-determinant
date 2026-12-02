@@ -163,13 +163,15 @@ a:hover { color: var(--accent); }
   margin: 0;
   padding: 0 24px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .nav ul::-webkit-scrollbar { display: none; }
+.nav li { flex: 1 1 0; display: flex; }
 .nav a {
   display: block;
+  flex: 1;
   height: var(--nav-h);
   line-height: var(--nav-h);
   padding: 0 16px;
@@ -177,6 +179,7 @@ a:hover { color: var(--accent); }
   font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;
+  text-align: center;
   white-space: nowrap;
   color: var(--ink-soft);
   transition: background .15s, color .15s;
@@ -647,7 +650,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .crumbs {
   font-size: 13px;
   color: var(--ink-soft);
-  margin-top: 24px;
+  margin-top: 16px;
   margin-bottom: 18px;
 }
 .crumbs a { border-bottom: 1px solid var(--rule); }
@@ -954,7 +957,8 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
   .nav ul { justify-content: flex-start; }
-  .nav a { padding: 0 12px; }
+  .nav li { flex: 0 0 auto; }
+  .nav a { flex: 0 0 auto; padding: 0 12px; }
   .section-head { flex-direction: column; gap: 4px; }
   .latest li { grid-template-columns: 20px 1fr 64px; gap: 10px; }
   .author-box { grid-template-columns: 1fr; }
