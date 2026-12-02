@@ -510,9 +510,11 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .archive-volume-head:hover h2 { color: var(--accent); }
 .archive-volume-head h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 800;
-  font-size: 28px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   transition: color .15s;
 }
 .archive-toggle-icon {
