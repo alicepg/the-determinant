@@ -228,16 +228,16 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .tag-pill-sm {
   display: inline-block;
   font: 500 12px/1 var(--sans);
-  color: var(--accent);
-  background: #e6ecf5;
+  color: var(--ink-soft);
+  background: #f2f2f3;
   padding: 3px 10px;
   border-radius: 999px;
   text-decoration: none;
   transition: color .15s, background .15s;
 }
 .tag-pill-sm:hover {
-  color: var(--paper);
-  background: var(--accent);
+  color: var(--accent);
+  background: #e6ecf5;
 }
 .byline {
   font-size: 13.5px;
