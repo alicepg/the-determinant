@@ -34,6 +34,7 @@ The **Article Body** field is a rich-text editor. You can:
 - Use the toolbar for headings, bold, italic, and links.
 - Paste from Google Docs — formatting is preserved.
 - Add pull quotes using `>` blockquote syntax.
+- Insert photos anywhere in the text — see "Adding Photos in the Article Body" below.
 
 ### Step 4 — Save and publish
 
@@ -75,6 +76,26 @@ If your article cites sources, you can list them in the **Sources** field and th
    - **Link** — optional, but recommended so readers can check the source
 3. The site builds the citation from these fields in the order: Author(s) (Year). Title. *Publication*. Link.
 4. Sources are optional — articles without any just won't show a References section.
+
+---
+
+## Adding Photos in the Article Body
+
+Besides the single Cover Image, you can add as many extra photos as you like directly inside the article text — useful for event coverage, photo essays, or just breaking up a long article.
+
+1. While editing **Article Body**, place your cursor where you want the photo to go.
+2. Open the **Insert Snippet** menu in the toolbar and choose one of:
+   - **Photo — full width**: a large photo spanning the full width of the article.
+   - **Photo — aligned left**: a smaller photo with the text wrapping around its right side.
+   - **Photo — aligned right**: a smaller photo with the text wrapping around its left side.
+3. The snippet inserts a placeholder image. Click it and use **Upload** to replace it with your own photo, the same way you upload the Cover Image.
+4. Replace "Describe the photo" with a short description (for accessibility — readers using screen readers will hear this).
+5. Replace "Optional caption" with a credit or caption, or delete that line entirely if you don't want one.
+
+**Tips:**
+- Use left/right-aligned photos for portraits or vertical photos — they look best next to a paragraph or two of text.
+- Use full-width for landscape photos, group photos, or anything you want to feature prominently.
+- Don't place a left- and right-aligned photo too close together, or the wrapped text between them can look cramped — leave at least a paragraph or two of text between them.
 
 ---
 

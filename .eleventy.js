@@ -52,6 +52,22 @@ module.exports = function (eleventyConfig) {
     arr.filter((a) => Array.isArray(a.data.topics) && a.data.topics.includes(topicName))
   );
 
+  // Filter to articles that share at least one topic with the given list of topics.
+  // Used for "related articles" — articles with more topics in common are
+  // more relevant, so this also sorts matches by number of shared topics (most first).
+  eleventyConfig.addFilter("byAnyTopic", (arr, topics) => {
+    if (!Array.isArray(topics) || topics.length === 0) return [];
+    const scored = arr
+      .map((a) => {
+        const aTopics = Array.isArray(a.data.topics) ? a.data.topics : [];
+        const shared = aTopics.filter((t) => topics.includes(t)).length;
+        return { item: a, shared };
+      })
+      .filter((x) => x.shared > 0);
+    scored.sort((a, b) => b.shared - a.shared);
+    return scored.map((x) => x.item);
+  });
+
   // Turn a topic's name into the same slug used for /topic/{slug}/
   // (keep in sync with slugify() in data/allTopics.js)
   eleventyConfig.addFilter("topicSlug", (name) => {
@@ -104,6 +120,10 @@ module.exports = function (eleventyConfig) {
 
   // Limit an array to n items
   eleventyConfig.addFilter("limit", (arr, n) => arr.slice(0, n));
+
+  // JSON-stringify a single value (used to safely embed strings inside
+  // hand-written JSON templates, e.g. search-index.njk)
+  eleventyConfig.addFilter("jsonStringify", (val) => JSON.stringify(val));
 
   // ── Config ────────────────────────────────────────────────────────────────
   return {

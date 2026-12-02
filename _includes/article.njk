@@ -27,13 +27,33 @@ layout: base.njk
         {% if readTime %} · {{ readTime }} min read{% endif %}
       </span>
     </div>
+
+    {# Share links — URLs are filled in by JS on load so they're always correct
+       for wherever the site is actually hosted, without needing a settings field. #}
+    <div class="share-row" data-share-title="{{ title }}" aria-label="Share this article">
+      <span class="share-label">Share</span>
+      <button type="button" class="share-link" data-share="copy">Copy link</button>
+      <a class="share-link" data-share="x" href="#" target="_blank" rel="noopener">X</a>
+      <a class="share-link" data-share="email" href="#">Email</a>
+    </div>
   </div>
 
   {# ── Two-column layout: article content on the left, Read next sidebar on the right ── #}
   {% set others = collections.articles | publishedOnly | excludeUrl(page.url) %}
-  {% set samecat = others | byCategory(category) | limit(4) %}
-  {% set anyfour = others | limit(4) %}
-  {% set readnext = samecat if samecat | length > 0 else anyfour %}
+  {% set bytopic = others | byAnyTopic(topics) if topics and topics.length else [] %}
+  {% set samecat = others | byCategory(category) %}
+  {# Related reads: topic matches first (most shared topics first), then same-category,
+     then anything recent — filled up to 4 total with no duplicate articles. #}
+  {% set readnext = [] %}
+  {% for art in bytopic %}
+    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+  {% endfor %}
+  {% for art in samecat %}
+    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+  {% endfor %}
+  {% for art in others %}
+    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+  {% endfor %}
 
   <div class="article-layout">
     <article>
@@ -134,5 +154,41 @@ layout: base.njk
     </aside>
     {% endif %}
   </div>
+
+  <script>
+    (function () {
+      var row = document.querySelector('.share-row');
+      if (!row) return;
+      var url = window.location.href;
+      var title = row.getAttribute('data-share-title') || document.title;
+
+      var xLink = row.querySelector('[data-share="x"]');
+      if (xLink) {
+        xLink.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url);
+      }
+      var emailLink = row.querySelector('[data-share="email"]');
+      if (emailLink) {
+        emailLink.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(url);
+      }
+      var copyBtn = row.querySelector('[data-share="copy"]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var reset = function () {
+            copyBtn.textContent = 'Copy link';
+            copyBtn.classList.remove('share-copied');
+          };
+          navigator.clipboard.writeText(url).then(function () {
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('share-copied');
+            setTimeout(reset, 1800);
+          }).catch(function () {
+            // Clipboard API unavailable (very old browser, or non-HTTPS) — fall back silently.
+            copyBtn.textContent = 'Press Ctrl/Cmd+C';
+            setTimeout(reset, 1800);
+          });
+        });
+      }
+    })();
+  </script>
 
 </main>

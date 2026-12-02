@@ -1,0 +1,17 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+{%- set articles = collections.articles | publishedOnly | sortByDate -%}
+{%- set searchData = [] -%}
+{%- for art in articles -%}
+  {%- set entry = {
+    "title": art.data.title,
+    "excerpt": art.data.excerpt or "",
+    "author": art.data.author or "",
+    "category": art.data.category or "",
+    "url": art.url
+  } -%}
+  {%- set searchData = (searchData.push(entry), searchData) -%}
+{%- endfor -%}
+{{ searchData | jsonStringify | safe }}

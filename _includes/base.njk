@@ -35,10 +35,30 @@
 
   <link rel="stylesheet" href="/styles.css">
 
+  {# ── Reading progress bar (article pages only — "author" is unique to those) ── #}
+  {% if title and author %}
+  <style>
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      transition: width 0.1s linear;
+    }
+  </style>
+  {% endif %}
+
   {# ── Analytics ───────────────────────────────────────────────────────── #}
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a40f4ab550e497ea332b8f9b3c0ab89"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body id="top">
+
+  {% if title and author %}
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  {% endif %}
 
   {# ── Utility bar ──────────────────────────────────────────────────────── #}
   <div class="utility">
@@ -80,8 +100,23 @@
         </li>
         {% endfor %}
       </ul>
+      <button type="button" class="search-toggle" id="search-toggle" aria-label="Search articles">
+        Search
+      </button>
     </div>
   </nav>
+
+  {# ── Search overlay ───────────────────────────────────────────────────── #}
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-panel">
+      <div class="search-input-row">
+        <input type="text" id="search-input" class="search-input" placeholder="Search articles, authors, topics…" autocomplete="off">
+        <button type="button" class="search-close" id="search-close" aria-label="Close search">✕</button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+      <p class="search-empty" id="search-empty" hidden>No articles matched your search.</p>
+    </div>
+  </div>
 
   {# ── Page content ─────────────────────────────────────────────────────── #}
   {{ content | safe }}
@@ -154,6 +189,133 @@
       }, { passive: true });
     })();
   </script>
+
+  <script>
+    // Site search — loads a small JSON index of published articles once,
+    // then filters it client-side as the reader types. No server/build step
+    // beyond the static /search-index.json file Eleventy already generates.
+    (function () {
+      var toggle = document.getElementById('search-toggle');
+      var overlay = document.getElementById('search-overlay');
+      var closeBtn = document.getElementById('search-close');
+      var input = document.getElementById('search-input');
+      var resultsEl = document.getElementById('search-results');
+      var emptyEl = document.getElementById('search-empty');
+      if (!toggle || !overlay) return;
+
+      var indexData = null;
+      var indexPromise = null;
+
+      function loadIndex() {
+        if (!indexPromise) {
+          indexPromise = fetch('/search-index.json')
+            .then(function (r) { return r.json(); })
+            .then(function (data) { indexData = data; return data; })
+            .catch(function () { indexData = []; return []; });
+        }
+        return indexPromise;
+      }
+
+      function openOverlay() {
+        overlay.hidden = false;
+        document.body.classList.add('search-open');
+        loadIndex();
+        setTimeout(function () { input.focus(); }, 10);
+      }
+      function closeOverlay() {
+        overlay.hidden = true;
+        document.body.classList.remove('search-open');
+      }
+
+      toggle.addEventListener('click', openOverlay);
+      closeBtn.addEventListener('click', closeOverlay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeOverlay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeOverlay();
+      });
+
+      function render(matches, query) {
+        resultsEl.innerHTML = '';
+        if (query.trim() === '') {
+          emptyEl.hidden = true;
+          return;
+        }
+        if (matches.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+        matches.slice(0, 8).forEach(function (a) {
+          var li = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = a.url;
+          link.className = 'search-result';
+          link.innerHTML =
+            '<span class="search-result-cat">' + a.category + '</span>' +
+            '<span class="search-result-title">' + a.title + '</span>' +
+            '<span class="search-result-author">' + a.author + '</span>';
+          li.appendChild(link);
+          resultsEl.appendChild(li);
+        });
+      }
+
+      function search(query) {
+        var q = query.trim().toLowerCase();
+        if (!indexData || q === '') { render([], query); return; }
+        var matches = indexData.filter(function (a) {
+          return (
+            (a.title && a.title.toLowerCase().indexOf(q) !== -1) ||
+            (a.excerpt && a.excerpt.toLowerCase().indexOf(q) !== -1) ||
+            (a.author && a.author.toLowerCase().indexOf(q) !== -1) ||
+            (a.category && a.category.toLowerCase().indexOf(q) !== -1)
+          );
+        });
+        render(matches, query);
+      }
+
+      input.addEventListener('input', function () {
+        if (indexData) {
+          search(input.value);
+        } else {
+          loadIndex().then(function () { search(input.value); });
+        }
+      });
+    })();
+  </script>
+
+  {% if title and author %}
+  <script>
+    // Reading progress bar — fills as the reader scrolls through the article body only
+    // (not the whole page, so it reaches 100% when the story itself ends, not the footer).
+    (function () {
+      var bar = document.getElementById('reading-progress');
+      var articleBody = document.querySelector('.article-body');
+      if (!bar || !articleBody) return;
+
+      function update() {
+        var rect = articleBody.getBoundingClientRect();
+        var bodyTop = rect.top + window.scrollY;
+        var bodyHeight = articleBody.offsetHeight;
+        // Progress reaches 100% when the body's bottom edge reaches the bottom
+        // of the viewport — i.e. once the reader has scrolled the whole article
+        // into view, not just past an arbitrary point. Falls back to 1 (full bar)
+        // if the body is shorter than the viewport, so short articles don't divide by ~0.
+        var scrollRange = bodyHeight - window.innerHeight;
+        var progress = scrollRange > 0
+          ? (window.scrollY - bodyTop) / scrollRange
+          : 1;
+        progress = Math.max(0, Math.min(1, progress));
+        bar.style.width = (progress * 100) + '%';
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+  {% endif %}
 
   {# ── Analytics placeholder (before </body>) ───────────────────────────── #}
   <!-- ANALYTICS: alternatively place your beacon script here -->
