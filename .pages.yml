@@ -153,3 +153,37 @@ content:
       - name: body
         label: "Article Body"
         type: rich-text
+        options:
+          media: public/images
+          path: articles
+          html:
+            keep: ["div.pull", "cite", "div.body-img", "div.img-left", "div.img-right"]
+          snippets:
+            - label: "Pull quote"
+              format: html
+              source: |
+                <div class="pull">
+                  Your quote here.
+                  <cite>— Name, Title</cite>
+                </div>
+            - label: "Image — full width"
+              format: html
+              source: |
+                <div class="body-img">
+                  <img src="" alt="">
+                  <p class="caption">Caption or credit (optional)</p>
+                </div>
+            - label: "Image — float left"
+              format: html
+              source: |
+                <div class="img-left">
+                  <img src="" alt="">
+                  <p class="caption">Caption or credit (optional)</p>
+                </div>
+            - label: "Image — float right"
+              format: html
+              source: |
+                <div class="img-right">
+                  <img src="" alt="">
+                  <p class="caption">Caption or credit (optional)</p>
+                </div>
