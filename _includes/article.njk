@@ -20,7 +20,7 @@ layout: base.njk
     {% endif %}
 
     <div class="article-meta">
-      <span>By <strong>{{ author }}</strong>{% if authorBio %}, {{ authorBio }}{% endif %}</span>
+      <span>By <strong><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></strong>{% if authorBio %}, {{ authorBio }}{% endif %}</span>
       <span>
         <time datetime="{{ date | dateISO }}">{{ date | dateDisplay }}</time>
         {% if readTime %} · {{ readTime }} min read{% endif %}
@@ -85,7 +85,7 @@ layout: base.njk
         </div>
         {% endif %}
         <div>
-          <h4>{{ author }}</h4>
+          <h4><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></h4>
           {% if authorBio %}<p class="role">{{ authorBio }}</p>{% endif %}
           {% if authorFullBio %}<p>{{ authorFullBio }}</p>{% endif %}
         </div>
@@ -104,7 +104,7 @@ layout: base.njk
           <div>
             <span class="tag">{{ item.data.category }}</span>
             <h4><a href="{{ item.url }}">{{ item.data.title }}</a></h4>
-            <p class="byline">{{ item.data.author }}{% if item.data.readTime %} · {{ item.data.readTime }} min read{% endif %}</p>
+            <p class="byline"><a href="/author/{{ item.data.author | authorSlug }}/">{{ item.data.author }}</a>{% if item.data.readTime %} · {{ item.data.readTime }} min read{% endif %}</p>
           </div>
           {% if item.data.coverImage %}
           <img src="{{ item.data.coverImage }}" alt="" loading="lazy" class="sidebar-thumb">
