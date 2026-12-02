@@ -163,22 +163,20 @@ a:hover { color: var(--accent); }
   margin: 0;
   padding: 0 24px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .nav ul::-webkit-scrollbar { display: none; }
-.nav li { display: flex; }
 .nav a {
   display: block;
   height: var(--nav-h);
   line-height: var(--nav-h);
-  padding: 0 22px;
+  padding: 0 16px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;
-  text-align: center;
   white-space: nowrap;
   color: var(--ink-soft);
   transition: background .15s, color .15s;
@@ -649,7 +647,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .crumbs {
   font-size: 13px;
   color: var(--ink-soft);
-  margin-top: 16px;
+  margin-top: 24px;
   margin-bottom: 18px;
 }
 .crumbs a { border-bottom: 1px solid var(--rule); }
