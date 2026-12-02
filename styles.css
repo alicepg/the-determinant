@@ -299,11 +299,13 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   color: var(--ink-faint);
   margin-right: 2px;
 }
-/* When References comes right before Topics, skip the extra margin so the
-   two sections don't get a double gap — but keep a thin divider line so
-   Keywords still reads as its own section. */
+/* When References comes right before Topics, the last reference's own
+   border already divides the two sections — skip the extra margin/border
+   here so they don't stack into a double line and an uneven gap. */
 .references + .article-tags {
   margin-top: 0;
+  padding-top: 20px;
+  border-top: none;
 }
 .tag-pill {
   display: inline-block;
@@ -1090,7 +1092,6 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   border-bottom: 1px solid var(--rule);
 }
 .references li:first-child { padding-top: 0; }
-.references li:last-child { border-bottom: 0; padding-bottom: 0; }
 .references li::before {
   content: "[" counter(ref) "]";
   flex: none;
