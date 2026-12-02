@@ -6,6 +6,7 @@ date: 2026-11-14
 author: Felix Strand
 authorBio: MSc Global Health '28 · Career Editor
 published: true
+locked: false
 coverStory: false
 excerpt: >-
   Three Sahlgrenska graduates who landed competitive roles at the World Health
@@ -20,3 +21,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 > — test, test
 
 Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+
+![](/images/gothenburg-library.png)
+
+*University of Gothenburg, Test*
