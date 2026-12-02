@@ -29,7 +29,7 @@ layout: base.njk
   </div>
 
   {# ── Two-column layout: article content on the left, Read next sidebar on the right ── #}
-  {% set others = collections.all | publishedOnly | excludeUrl(page.url) %}
+  {% set others = collections.articles | publishedOnly | excludeUrl(page.url) %}
   {% set samecat = others | byCategory(category) | limit(4) %}
   {% set anyfour = others | limit(4) %}
   {% set readnext = samecat if samecat | length > 0 else anyfour %}
