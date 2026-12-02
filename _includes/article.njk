@@ -20,7 +20,7 @@ layout: base.njk
     {% endif %}
 
     <div class="article-meta">
-      <span>By <strong><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></strong>{% if authorBio %}, {{ authorBio }}{% endif %}</span>
+      <span>By <strong><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></strong></span>
       <span class="meta-right">
         {% if volume %}<span><a href="/archive/">{{ volume }}</a></span><span class="meta-sep">|</span>{% endif %}
         <time datetime="{{ date | dateISO }}">{{ date | dateDisplay }}</time>
