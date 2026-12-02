@@ -22,7 +22,7 @@ layout: base.njk
       </a>
       <span class="tag">Cover Story · {{ cover.data.category }}</span>
       <h2><a href="{{ cover.url }}">{{ cover.data.title }}</a></h2>
-      <p class="byline">By <strong>{{ cover.data.author }}</strong>{% if cover.data.authorBio %}, {{ cover.data.authorBio }}{% endif %} · <time datetime="{{ cover.data.date | dateISO }}">{{ cover.data.date | dateDisplay }}</time></p>
+      <p class="byline">By <strong><a href="/author/{{ cover.data.author | authorSlug }}/">{{ cover.data.author }}</a></strong>{% if cover.data.authorBio %}, {{ cover.data.authorBio }}{% endif %} · <time datetime="{{ cover.data.date | dateISO }}">{{ cover.data.date | dateDisplay }}</time></p>
       <p class="excerpt">{{ cover.data.excerpt }}</p>
       <a class="read-more" href="{{ cover.url }}">Read the full story</a>
     </article>
@@ -36,7 +36,7 @@ layout: base.njk
           <div>
             <span class="tag">{{ art.data.category }}</span>
             <h4><a href="{{ art.url }}">{{ art.data.title }}</a></h4>
-            <p class="byline">{{ art.data.author }}</p>
+            <p class="byline"><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></p>
           </div>
           {% if art.data.coverImage %}
           <img src="{{ art.data.coverImage }}" alt="" loading="lazy" class="sidebar-thumb">
@@ -72,7 +72,7 @@ layout: base.njk
         {% endif %}
         <span class="tag">{{ art.data.category }}</span>
         <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
-        <p class="byline">By <strong>{{ art.data.author }}</strong>{% if art.data.authorBio %}, {{ art.data.authorBio }}{% endif %}</p>
+        <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong>{% if art.data.authorBio %}, {{ art.data.authorBio }}{% endif %}</p>
         <p class="summary">{{ art.data.excerpt | truncate(140) }}</p>
       </article>
       {% endfor %}

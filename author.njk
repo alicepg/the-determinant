@@ -1,0 +1,38 @@
+---
+layout: base.njk
+pagination:
+  data: authors
+  size: 1
+  alias: writer
+permalink: "/author/{{ writer.slug }}/"
+eleventyComputed:
+  title: "{{ writer.name | safe }}"
+---
+{% set authorArticles = collections.articles | publishedOnly | byAuthor(writer.name) | sortByDate %}
+<main class="wrap team-page">
+  <div class="crumbs"><a href="/">Home</a> / {{ writer.name }}</div>
+  <h2 class="page-title">{{ writer.name }}</h2>
+  {% if writer.bio %}
+  <p class="page-intro">{{ writer.bio }}</p>
+  {% endif %}
+
+  {% if authorArticles.length %}
+  <div class="category-grid">
+    {% for art in authorArticles %}
+    <article class="card">
+      {% if art.data.coverImage %}
+      <img src="{{ art.data.coverImage }}" alt="{{ art.data.title }}" loading="lazy" class="card-img">
+      {% else %}
+      <div class="ph r32 c{{ loop.index }}"></div>
+      {% endif %}
+      <span class="tag">{{ art.data.category }}</span>
+      <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+      <p class="byline">By <strong>{{ art.data.author }}</strong>{% if art.data.authorBio %}, {{ art.data.authorBio }}{% endif %} · <time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time></p>
+      <p class="summary">{{ art.data.excerpt | truncate(140) }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No published articles by this author yet.</p>
+  {% endif %}
+</main>

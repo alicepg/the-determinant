@@ -21,7 +21,12 @@ permalink: /team/index.html
       </div>
       {% endif %}
       <div class="team-info">
+        {% set memberArticles = collections.articles | publishedOnly | byAuthor(member.name) %}
+        {% if memberArticles.length %}
+        <h3><a href="/author/{{ member.name | authorSlug }}/">{{ member.name }}</a></h3>
+        {% else %}
         <h3>{{ member.name }}</h3>
+        {% endif %}
         <p class="team-role">{{ member.role }}</p>
         <p class="team-programme">{{ member.programme }}</p>
         <p class="team-bio">{{ member.bio }}</p>
