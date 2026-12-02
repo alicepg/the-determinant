@@ -293,6 +293,14 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
+/* When References comes right before Topics, its own bottom border already
+   divides the two sections — don't stack a second border + margin on top,
+   which reads as an oddly large, uneven gap under the last reference. */
+.references + .article-tags {
+  margin-top: 0;
+  padding-top: 20px;
+  border-top: none;
+}
 .tag-pill {
   display: inline-block;
   font: 500 13px/1 var(--sans);
