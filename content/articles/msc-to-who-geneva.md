@@ -13,10 +13,10 @@ excerpt: >-
   known.
 readTime: 8
 ---
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Test 1 - normal text
 
-<div class="pull"><blockquote><p>Test.</p><p>— Test, test</p></blockquote></div>
+> Test 2 = quote.
+>
+> — test, test
 
-Test test
-
-<div class="pull"><p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p></div>
+Test 3 - normal text
