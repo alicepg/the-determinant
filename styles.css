@@ -224,6 +224,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+  margin-left: -10px; /* offsets the first pill's own left padding, so its text lines up with the text above it, not the pill's edge */
 }
 .tag-pill-sm {
   display: inline-block;
