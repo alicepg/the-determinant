@@ -646,7 +646,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .article-wrap {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 36px 24px 60px;
+  padding: 0 24px 60px;
 }
 .crumbs {
   font-size: 13px;
