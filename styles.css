@@ -1161,6 +1161,14 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
    RESPONSIVE
    ========================================================== */
 @media (max-width: 960px) {
+  /* Stack the utility bar before the edition line and search/subscribe
+     start squeezing each other into an awkward two-line wrap. */
+  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .utility-right { width: 100%; flex-direction: column; align-items: stretch; }
+  .site-search-input, .site-search-input:focus { width: 100%; }
+  .search-results, .search-empty { left: 0; right: 0; width: auto; }
+  .btn-subscribe { width: 100%; text-align: center; }
+
   .hero { grid-template-columns: 1fr; }
   .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
   .sidebar { padding-left: 0; padding-top: 28px; }
@@ -1187,12 +1195,7 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
-  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
   .utility .edition { font-size: 12px; line-height: 1.4; }
-  .utility-right { width: 100%; flex-direction: column; align-items: stretch; }
-  .site-search-input, .site-search-input:focus { width: 100%; }
-  .search-results, .search-empty { left: 0; right: 0; width: auto; }
-  .btn-subscribe { width: 100%; text-align: center; }
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
   .nav ul { justify-content: flex-start; }
