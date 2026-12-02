@@ -10,6 +10,7 @@ eleventyExcludeFromCollections: true
     "excerpt": art.data.excerpt or "",
     "author": art.data.author or "",
     "category": art.data.category or "",
+    "topics": art.data.topics or [],
     "url": art.url
   } -%}
   {%- set searchData = (searchData.push(entry), searchData) -%}

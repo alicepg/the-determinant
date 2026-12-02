@@ -244,14 +244,19 @@
       }
 
       function search(query) {
-        var q = query.trim().toLowerCase();
+        // Strip a leading "#" so "#epidemiology" and "epidemiology" match the same way.
+        var q = query.trim().toLowerCase().replace(/^#/, '');
         if (!indexData || q === '') { render([], query); return; }
         var matches = indexData.filter(function (a) {
+          var topicsMatch = Array.isArray(a.topics) && a.topics.some(function (t) {
+            return t.toLowerCase().indexOf(q) !== -1;
+          });
           return (
             (a.title && a.title.toLowerCase().indexOf(q) !== -1) ||
             (a.excerpt && a.excerpt.toLowerCase().indexOf(q) !== -1) ||
             (a.author && a.author.toLowerCase().indexOf(q) !== -1) ||
-            (a.category && a.category.toLowerCase().indexOf(q) !== -1)
+            (a.category && a.category.toLowerCase().indexOf(q) !== -1) ||
+            topicsMatch
           );
         });
         render(matches, query);
