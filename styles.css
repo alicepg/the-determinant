@@ -168,13 +168,12 @@ a:hover { color: var(--accent); }
   scrollbar-width: none;
 }
 .nav ul::-webkit-scrollbar { display: none; }
-.nav li { flex: 1 1 0; display: flex; }
+.nav li { display: flex; }
 .nav a {
   display: block;
-  flex: 1;
   height: var(--nav-h);
   line-height: var(--nav-h);
-  padding: 0 16px;
+  padding: 0 22px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .09em;
@@ -957,8 +956,7 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
   .nav ul { justify-content: flex-start; }
-  .nav li { flex: 0 0 auto; }
-  .nav a { flex: 0 0 auto; padding: 0 12px; }
+  .nav a { padding: 0 12px; }
   .section-head { flex-direction: column; gap: 4px; }
   .latest li { grid-template-columns: 20px 1fr 64px; gap: 10px; }
   .author-box { grid-template-columns: 1fr; }
