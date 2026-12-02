@@ -398,11 +398,15 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   font-weight: 700;
   font-size: 21px;
   line-height: 1.22;
+  text-align: justify;
+  text-align-last: left;
 }
 .list-row-subtitle {
   margin: 0 0 10px;
   font-size: 15.5px;
   color: #3c4045;
+  text-align: justify;
+  text-align-last: left;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
