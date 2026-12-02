@@ -288,18 +288,22 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .article-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 28px 0;
   padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
-/* When References comes right before Topics, its own bottom border already
-   divides the two sections — don't stack a second border + margin on top,
-   which reads as an oddly large, uneven gap under the last reference. */
+.tags-label {
+  font: 600 13px var(--sans);
+  color: var(--ink-faint);
+  margin-right: 2px;
+}
+/* When References comes right before Topics, skip the extra margin so the
+   two sections don't get a double gap — but keep a thin divider line so
+   Keywords still reads as its own section. */
 .references + .article-tags {
   margin-top: 0;
-  padding-top: 20px;
-  border-top: none;
 }
 .tag-pill {
   display: inline-block;
