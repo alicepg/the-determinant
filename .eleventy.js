@@ -22,6 +22,23 @@ module.exports = function (eleventyConfig) {
     arr.filter((a) => a.data.category === cat)
   );
 
+  // Filter by author name
+  eleventyConfig.addFilter("byAuthor", (arr, authorName) =>
+    arr.filter((a) => a.data.author === authorName)
+  );
+
+  // Turn an author's name into the same slug used for /author/{slug}/
+  // (keep in sync with slugify() in data/authors.js)
+  eleventyConfig.addFilter("authorSlug", (name) => {
+    if (!name) return "";
+    return name
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+  });
+
   // Exclude a specific url from an array
   eleventyConfig.addFilter("excludeUrl", (arr, url) =>
     arr.filter((a) => a.url !== url)

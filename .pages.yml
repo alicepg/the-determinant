@@ -78,8 +78,9 @@ content:
     type: collection
     path: content/articles
     view:
-      fields: [title, category, date, published]
-      sort: [date]
+      fields: [title, volume, category, date, published, locked]
+      sort: [date, volume, title]
+      search: [title, volume, author]
       default:
         sort: date
         order: desc
@@ -105,13 +106,16 @@ content:
         label: "Publication Date"
         type: date
       - name: author
-        label: "Author Name"
+        label: "Author Name (type exactly as it appears on the Team page, so their byline links to their profile — for guest reporters, just type their name)"
         type: string
       - name: authorBio
         label: "Author Bio / Programme (e.g. MSc Global Health '28)"
         type: string
       - name: published
         label: "Published (uncheck to save as draft)"
+        type: boolean
+      - name: locked
+        label: "🔒 Editor-in-Chief only — do not edit if checked"
         type: boolean
       - name: coverStory
         label: "Pin as Cover Story"
@@ -157,16 +161,9 @@ content:
           media: public/images
           path: articles
           html:
-            keep: ["div.pull", "cite", "div.body-img", "div.img-left", "div.img-right"]
+            keep: ["div.body-img", "div.img-left", "div.img-right"]
           snippets:
             - label: "Pull quote"
-              format: html
-              source: |
-                <div class="pull">
-                  Your quote here.
-                  <cite>— Name, Title</cite>
-                </div>
-            - label: "Pull quote 2"
               format: markdown
               source: |
                 > Your quote here.
