@@ -70,7 +70,14 @@
           <a href="/team/"    {% if page.url == "/team/"    %}class="active"{% endif %}>Our Team</a>
         </span>
       </div>
-      <a class="btn-subscribe" href="/#subscribe">Subscribe to Monthly Issue</a>
+      <div class="utility-right">
+        <div class="site-search" role="search">
+          <input type="text" id="search-input" class="site-search-input" placeholder="Search articles…" autocomplete="off" aria-label="Search articles">
+          <ul class="search-results" id="search-results" hidden></ul>
+          <p class="search-empty" id="search-empty" hidden>No articles matched your search.</p>
+        </div>
+        <a class="btn-subscribe" href="/#subscribe">Subscribe to Monthly Issue</a>
+      </div>
     </div>
   </div>
 
@@ -100,23 +107,8 @@
         </li>
         {% endfor %}
       </ul>
-      <button type="button" class="search-toggle" id="search-toggle" aria-label="Search articles">
-        Search
-      </button>
     </div>
   </nav>
-
-  {# ── Search overlay ───────────────────────────────────────────────────── #}
-  <div class="search-overlay" id="search-overlay" hidden>
-    <div class="search-panel">
-      <div class="search-input-row">
-        <input type="text" id="search-input" class="search-input" placeholder="Search articles, authors, topics…" autocomplete="off">
-        <button type="button" class="search-close" id="search-close" aria-label="Close search">✕</button>
-      </div>
-      <ul class="search-results" id="search-results"></ul>
-      <p class="search-empty" id="search-empty" hidden>No articles matched your search.</p>
-    </div>
-  </div>
 
   {# ── Page content ─────────────────────────────────────────────────────── #}
   {{ content | safe }}
@@ -191,17 +183,16 @@
   </script>
 
   <script>
-    // Site search — loads a small JSON index of published articles once,
-    // then filters it client-side as the reader types. No server/build step
-    // beyond the static /search-index.json file Eleventy already generates.
+    // Site search — a visible "Search articles…" box in the top utility bar.
+    // Loads a small JSON index of published articles once (on first use),
+    // then filters it client-side as the reader types, showing a dropdown
+    // of matches right under the box. No server/build step beyond the
+    // static /search-index.json file Eleventy already generates.
     (function () {
-      var toggle = document.getElementById('search-toggle');
-      var overlay = document.getElementById('search-overlay');
-      var closeBtn = document.getElementById('search-close');
       var input = document.getElementById('search-input');
       var resultsEl = document.getElementById('search-results');
       var emptyEl = document.getElementById('search-empty');
-      if (!toggle || !overlay) return;
+      if (!input || !resultsEl) return;
 
       var indexData = null;
       var indexPromise = null;
@@ -216,33 +207,23 @@
         return indexPromise;
       }
 
-      function openOverlay() {
-        overlay.hidden = false;
-        document.body.classList.add('search-open');
-        loadIndex();
-        setTimeout(function () { input.focus(); }, 10);
+      function showDropdown() {
+        resultsEl.hidden = false;
       }
-      function closeOverlay() {
-        overlay.hidden = true;
-        document.body.classList.remove('search-open');
+      function hideDropdown() {
+        resultsEl.hidden = true;
+        emptyEl.hidden = true;
       }
-
-      toggle.addEventListener('click', openOverlay);
-      closeBtn.addEventListener('click', closeOverlay);
-      overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) closeOverlay();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !overlay.hidden) closeOverlay();
-      });
 
       function render(matches, query) {
         resultsEl.innerHTML = '';
         if (query.trim() === '') {
-          emptyEl.hidden = true;
+          hideDropdown();
           return;
         }
         if (matches.length === 0) {
+          showDropdown();
+          resultsEl.hidden = true;
           emptyEl.hidden = false;
           return;
         }
@@ -259,6 +240,7 @@
           li.appendChild(link);
           resultsEl.appendChild(li);
         });
+        showDropdown();
       }
 
       function search(query) {
@@ -275,12 +257,21 @@
         render(matches, query);
       }
 
+      input.addEventListener('focus', loadIndex);
       input.addEventListener('input', function () {
         if (indexData) {
           search(input.value);
         } else {
           loadIndex().then(function () { search(input.value); });
         }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { hideDropdown(); input.blur(); }
+      });
+      // Close the dropdown on an outside click, but not on a click inside
+      // the search box itself (the input or its results list).
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.site-search')) hideDropdown();
       });
     })();
   </script>
