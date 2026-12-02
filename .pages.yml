@@ -160,8 +160,6 @@ content:
         options:
           media: public/images
           path: articles
-          html:
-            keep: ["div.body-img", "div.img-left", "div.img-right"]
           snippets:
             - label: "Pull quote"
               format: markdown
@@ -169,24 +167,3 @@ content:
                 > Your quote here.
                 >
                 > — Name, Title
-            - label: "Image — full width"
-              format: html
-              source: |
-                <div class="body-img">
-                  <img src="" alt="">
-                  <p class="caption">Caption or credit (optional)</p>
-                </div>
-            - label: "Image — float left"
-              format: html
-              source: |
-                <div class="img-left">
-                  <img src="" alt="">
-                  <p class="caption">Caption or credit (optional)</p>
-                </div>
-            - label: "Image — float right"
-              format: html
-              source: |
-                <div class="img-right">
-                  <img src="" alt="">
-                  <p class="caption">Caption or credit (optional)</p>
-                </div>
