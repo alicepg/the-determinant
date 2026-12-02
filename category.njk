@@ -16,18 +16,26 @@ eleventyComputed:
   <p class="page-intro">{{ cat.blurb }}</p>
 
   {% if catArticles.length %}
-  <div class="category-grid">
+  <div class="category-list">
     {% for art in catArticles %}
-    <article class="card">
-      {% if art.data.coverImage %}
-      <img src="{{ art.data.coverImage }}" alt="{{ art.data.title }}" loading="lazy" class="card-img">
-      {% else %}
-      <div class="ph r32 c{{ loop.index }}"></div>
-      {% endif %}
-      <span class="tag">{{ art.data.category }}</span>
-      <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
-      <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong>{% if art.data.authorBio %}, {{ art.data.authorBio }}{% endif %} · <time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time></p>
-      <p class="summary">{{ art.data.excerpt | truncate(140) }}</p>
+    <article class="list-row">
+      <a href="{{ art.url }}" class="list-row-thumb" aria-hidden="true" tabindex="-1">
+        {% if art.data.coverImage %}
+        <img src="{{ art.data.coverImage }}" alt="" loading="lazy">
+        {% else %}
+        <div class="ph r32 c{{ loop.index }}"></div>
+        {% endif %}
+      </a>
+      <div class="list-row-body">
+        <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+        {% if art.data.excerpt %}<p class="list-row-subtitle">{{ art.data.excerpt }}</p>{% endif %}
+        <p class="list-row-meta">
+          <span>{{ art.data.category }}</span>
+          <span><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></span>
+          <span><time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time></span>
+          {% if art.data.readTime %}<span>{{ art.data.readTime }} min read</span>{% endif %}
+        </p>
+      </div>
     </article>
     {% endfor %}
   </div>

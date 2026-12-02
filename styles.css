@@ -362,6 +362,73 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   overflow: hidden;
 }
 
+/* ---------- Category archive page: compact list layout ----------
+   Used only on /category/{id}/ pages — thumbnail on the left, title +
+   subtitle + a meta line (category · author · date · read time) on
+   the right. Keeps the homepage's .category-grid/.cards untouched. */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 48px;
+}
+.list-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.list-row:first-child { padding-top: 0; }
+.list-row:last-child { border-bottom: 0; }
+.list-row-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.list-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.list-row-body h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.22;
+}
+.list-row-subtitle {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  color: #3c4045;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.list-row-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.list-row-meta span + span { padding-left: 8px; border-left: 1px solid var(--rule); }
+.list-row-meta a { color: var(--ink-soft); }
+.list-row-meta a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .list-row { grid-template-columns: 96px 1fr; gap: 14px; padding: 18px 0; }
+  .list-row-body h3 { font-size: 17.5px; }
+  .list-row-subtitle { font-size: 14px; -webkit-line-clamp: 2; }
+  .list-row-meta { font-size: 12px; gap: 6px; }
+  .list-row-meta span + span { padding-left: 6px; }
+}
+
 /* ---------- Page header (archive, team, etc.) ---------- */
 .page-header {
   padding: 28px 0 24px;
