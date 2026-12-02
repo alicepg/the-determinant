@@ -224,14 +224,14 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
-  margin-left: -10px; /* offsets the first pill's own left padding, so its text lines up with the text above it, not the pill's edge */
+  margin-left: -6px; /* offsets the first pill's own left padding, so its text lines up with the text above it, not the pill's edge */
 }
 .tag-pill-sm {
   display: inline-block;
   font: 500 12px/1 var(--sans);
   color: var(--ink-soft);
   background: #f2f2f3;
-  padding: 3px 10px;
+  padding: 3px 6px;
   border-radius: 999px;
   text-decoration: none;
   transition: color .15s, background .15s;
