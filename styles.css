@@ -201,7 +201,7 @@ a:hover { color: var(--accent); }
   position: relative;
 }
 .site-search-input {
-  width: 190px;
+  width: 250px;
   font: 400 13px var(--sans);
   color: var(--ink);
   background: var(--paper);
@@ -213,7 +213,7 @@ a:hover { color: var(--accent); }
 }
 .site-search-input::placeholder { color: var(--ink-faint); }
 .site-search-input:focus {
-  width: 240px;
+  width: 280px;
   border-color: var(--accent);
 }
 .search-results {
