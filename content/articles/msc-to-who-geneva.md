@@ -24,4 +24,4 @@ Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed 
 
 ![](/images/gothenburg-library.png)
 
-*University of Gothenburg, Test*
+*University of Gothenburg, Test test*
