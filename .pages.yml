@@ -102,6 +102,31 @@ content:
       - name: volume
         label: "Volume (e.g. Vol. 1 - Autumn 2026)"
         type: string
+      - name: topics
+        label: "Topics / Tags (optional — pick any that apply; shown as clickable #tags at the end of the article)"
+        type: select
+        list: true
+        options:
+          values:
+            - "Epidemiology"
+            - "Global Health"
+            - "Biostatistics"
+            - "Health Economics"
+            - "Health Policy"
+            - "Health Equity"
+            - "Infectious Disease"
+            - "Noncommunicable Disease"
+            - "Mental Health"
+            - "Environmental Health"
+            - "Health Communication"
+            - "Maternal & Child Health"
+            - "Health Systems"
+            - "One Health"
+            - "Research"
+            - "News"
+            - "Opinion"
+            - "Campus Life"
+            - "Interview"
       - name: date
         label: "Publication Date"
         type: date

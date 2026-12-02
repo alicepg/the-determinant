@@ -195,6 +195,28 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   color: var(--accent);
   margin-bottom: 8px;
 }
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.tag-pill {
+  display: inline-block;
+  font: 500 13px/1 var(--sans);
+  color: var(--ink-soft);
+  background: #f2f2f3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color .15s, background .15s;
+}
+.tag-pill:hover {
+  color: var(--accent);
+  background: #e6ecf5;
+}
 .byline {
   font-size: 13.5px;
   color: var(--ink-soft);

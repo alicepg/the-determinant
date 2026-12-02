@@ -1,0 +1,44 @@
+---
+layout: base.njk
+pagination:
+  data: allTopics
+  size: 1
+  alias: topicItem
+permalink: "/topic/{{ topicItem.slug }}/"
+eleventyComputed:
+  title: "#{{ topicItem.name | safe }}"
+---
+{% set topicArticles = collections.articles | publishedOnly | byTopic(topicItem.name) | sortByDate %}
+<main class="wrap team-page">
+  <div class="crumbs"><a href="/">Home</a> / #{{ topicItem.name }}</div>
+  <h2 class="page-title">#{{ topicItem.name }}</h2>
+  <p class="page-intro">Every published article tagged “{{ topicItem.name }}”.</p>
+
+  {% if topicArticles.length %}
+  <div class="category-list">
+    {% for art in topicArticles %}
+    <article class="list-row">
+      <a href="{{ art.url }}" class="list-row-thumb" aria-hidden="true" tabindex="-1">
+        {% if art.data.coverImage %}
+        <img src="{{ art.data.coverImage }}" alt="" loading="lazy">
+        {% else %}
+        <div class="ph r32 c{{ loop.index }}"></div>
+        {% endif %}
+      </a>
+      <div class="list-row-body">
+        <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+        {% if art.data.excerpt %}<p class="list-row-subtitle">{{ art.data.excerpt }}</p>{% endif %}
+        <p class="list-row-meta">
+          <span>{{ art.data.category }}</span>
+          <span><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></span>
+          <span><time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time></span>
+          {% if art.data.readTime %}<span>{{ art.data.readTime }} min read</span>{% endif %}
+        </p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No published articles with this topic yet.</p>
+  {% endif %}
+</main>

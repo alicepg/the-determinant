@@ -44,6 +44,26 @@ module.exports = function (eleventyConfig) {
     arr.filter((a) => a.url !== url)
   );
 
+  // Filter by topic — matches if the topic is anywhere in the article's topics list
+  // (called "topics" rather than "tags" because Eleventy itself reserves
+  // "tags" for its own collection system, which this site already uses —
+  // see content/articles/articles.11tydata.js)
+  eleventyConfig.addFilter("byTopic", (arr, topicName) =>
+    arr.filter((a) => Array.isArray(a.data.topics) && a.data.topics.includes(topicName))
+  );
+
+  // Turn a topic's name into the same slug used for /topic/{slug}/
+  // (keep in sync with slugify() in data/allTopics.js)
+  eleventyConfig.addFilter("topicSlug", (name) => {
+    if (!name) return "";
+    return name
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+  });
+
   // Return first item that has coverStory: true, else first item
   eleventyConfig.addFilter("coverStory", (arr) => {
     const pinned = arr.find((a) => a.data.coverStory === true);

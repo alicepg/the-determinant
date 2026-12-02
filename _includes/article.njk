@@ -75,6 +75,15 @@ layout: base.njk
       </section>
       {% endif %}
 
+      {# Topics — clickable #tags linking to that topic's archive page #}
+      {% if topics and topics.length %}
+      <div class="article-tags" aria-label="Topics">
+        {% for t in topics %}
+        <a href="/topic/{{ t | topicSlug }}/" class="tag-pill">#{{ t }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
       {# Author box #}
       <aside class="author-box" aria-label="About the author">
         {% if authorPhoto %}
