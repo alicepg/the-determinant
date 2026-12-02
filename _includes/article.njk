@@ -110,7 +110,10 @@ layout: base.njk
         <ol>
           {% for s in sources %}
           <li>
-            {% if s.authors %}{{ s.authors }} {% endif %}{% if s.year %}({{ s.year }}). {% endif %}{% if s.title %}{{ s.title }}. {% endif %}{% if s.source %}<em>{{ s.source }}</em>. {% endif %}{% if s.url %}<a href="{{ s.url }}">{{ s.url }}</a>{% endif %}
+            <div class="ref-body">
+              <span class="ref-citation">{% if s.authors %}{{ s.authors }} {% endif %}{% if s.year %}({{ s.year }}). {% endif %}{% if s.title %}{{ s.title }}. {% endif %}{% if s.source %}<em>{{ s.source }}</em>.{% endif %}</span>
+              {% if s.url %}<a class="ref-link" href="{{ s.url }}" target="_blank" rel="noopener">View source →</a>{% endif %}
+            </div>
           </li>
           {% endfor %}
         </ol>

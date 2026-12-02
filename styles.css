@@ -1069,21 +1069,34 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 }
 .references li {
   counter-increment: ref;
+  display: flex;
+  gap: 0.5em;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-soft);
-  padding: 8px 0 8px 2em;
-  text-indent: -2em;
+  padding: 12px 0;
   border-bottom: 1px solid var(--rule);
 }
-.references li:last-child { border-bottom: 0; }
+.references li:first-child { padding-top: 0; }
+.references li:last-child { border-bottom: 0; padding-bottom: 0; }
 .references li::before {
-  content: "[" counter(ref) "] ";
+  content: "[" counter(ref) "]";
+  flex: none;
   color: var(--ink-faint);
   font-weight: 600;
 }
 .references em { font-style: italic; color: var(--ink); }
-.references a { color: var(--accent); border-bottom: 1px solid currentColor; word-break: break-all; }
+.references .ref-body { min-width: 0; }
+.references .ref-citation { display: block; }
+.references .ref-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.references .ref-link:hover { text-decoration: underline; }
 
 .author-box {
   display: grid;
