@@ -4,6 +4,10 @@ title: >-
   Rethinking Care Beyond the Clinic
 category: Global Perspectives
 volume: Vol. 1 - Autumn 2026
+topics:
+  - Opinion
+  - Campus Life
+  - Interview
 date: 2026-11-17
 author: Elin Andersson
 authorBio: MSc Public Health Science '28 · Features Editor
@@ -37,5 +41,9 @@ Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deseru
 > — Dr. Karin Bergman, Senior Lecturer in Public Health
 
 Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+
+![](/images/gothenburg-library.png)
+
+*Text for legend, test*
 
 Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
