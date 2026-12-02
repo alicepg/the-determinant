@@ -217,6 +217,28 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   color: var(--accent);
   background: #e6ecf5;
 }
+
+/* Small variant used in compact list rows (category/topic/author pages) */
+.list-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tag-pill-sm {
+  display: inline-block;
+  font: 500 12px/1 var(--sans);
+  color: var(--accent);
+  background: #e6ecf5;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color .15s, background .15s;
+}
+.tag-pill-sm:hover {
+  color: var(--paper);
+  background: var(--accent);
+}
 .byline {
   font-size: 13.5px;
   color: var(--ink-soft);

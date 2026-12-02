@@ -115,6 +115,13 @@ layout: base.njk
             <span class="tag">{{ item.data.category }}</span>
             <h4><a href="{{ item.url }}">{{ item.data.title }}</a></h4>
             <p class="byline"><a href="/author/{{ item.data.author | authorSlug }}/">{{ item.data.author }}</a>{% if item.data.readTime %} · {{ item.data.readTime }} min read{% endif %}</p>
+            {% if item.data.topics and item.data.topics.length %}
+            <div class="list-row-tags">
+              {% for t in item.data.topics | limit(3) %}
+              <a href="/topic/{{ t | topicSlug }}/" class="tag-pill-sm">#{{ t }}</a>
+              {% endfor %}
+            </div>
+            {% endif %}
           </div>
           {% if item.data.coverImage %}
           <img src="{{ item.data.coverImage }}" alt="" loading="lazy" class="sidebar-thumb">

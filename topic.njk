@@ -35,6 +35,13 @@ eleventyComputed:
           <span><time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time></span>
           {% if art.data.readTime %}<span>{{ art.data.readTime }} min read</span>{% endif %}
         </p>
+        {% if art.data.topics and art.data.topics.length %}
+        <div class="list-row-tags">
+          {% for t in art.data.topics %}
+          <a href="/topic/{{ t | topicSlug }}/" class="tag-pill-sm">#{{ t }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
