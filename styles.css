@@ -882,6 +882,18 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 /* ---------- Read next ---------- */
 .read-next-sidebar { padding-left: 0; }
 
+/* Follows the page as you scroll a long article, on wide screens only —
+   same breakpoint where it already sits side-by-side with the article
+   (960px, below). Stops following once its own content runs out, so it
+   never overlaps the footer. Turned off entirely on narrower screens,
+   where .article-layout already stacks it below the article as before. */
+@media (min-width: 961px) {
+  .read-next-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+  }
+}
+
 /* ==========================================================
    RESPONSIVE
    ========================================================== */
