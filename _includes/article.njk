@@ -20,8 +20,8 @@ layout: base.njk
     {% endif %}
 
     <div class="article-meta">
-      {% if volume %}<span><a href="/archive/">{{ volume }}</a></span>{% endif %}
       <span>By <strong><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></strong>{% if authorBio %}, {{ authorBio }}{% endif %}</span>
+      {% if volume %}<span><a href="/archive/">{{ volume }}</a></span>{% endif %}
       <span>
         <time datetime="{{ date | dateISO }}">{{ date | dateDisplay }}</time>
         {% if readTime %} · {{ readTime }} min read{% endif %}
