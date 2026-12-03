@@ -277,6 +277,53 @@
   </script>
 
   <script>
+    // Hovering a category name in the nav (homepage only, mouse/trackpad
+    // only — not touch, which has no hover) smooth-scrolls the homepage
+    // down to that category's section, as a quick preview. Clicking still
+    // does the normal full navigation to the category's own page.
+    (function () {
+      if (window.location.pathname !== '/') return;
+      // matchMedia(hover) is false on touch devices, so this never fires
+      // from a tap-and-hold on a phone/tablet.
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      var links = document.querySelectorAll('.nav a[data-nav-id]');
+      var hoverTimer = null;
+
+      links.forEach(function (a) {
+        var targetId = a.getAttribute('data-nav-id');
+
+        a.addEventListener('mouseenter', function () {
+          clearTimeout(hoverTimer);
+          // Longer delay, well past a quick, deliberate click, so the
+          // preview-scroll only kicks in for someone actually hovering to
+          // look, not someone moving the mouse onto the link to click it —
+          // the page no longer shifts out from under the cursor mid-click.
+          hoverTimer = setTimeout(function () {
+            if (!targetId) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+            var target = document.getElementById(targetId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 450);
+        });
+
+        a.addEventListener('mouseleave', function () {
+          clearTimeout(hoverTimer);
+        });
+
+        // A click always wins: cancel any pending preview-scroll the
+        // instant the mouse goes down, so clicking never gets caught by
+        // the page moving underneath it.
+        a.addEventListener('mousedown', function () {
+          clearTimeout(hoverTimer);
+        });
+      });
+    })();
+  </script>
+
+  <script>
     // Site search — a visible "Search articles…" box in the top utility bar.
     // Loads a small JSON index of published articles once (on first use),
     // then filters it client-side as the reader types, showing a dropdown
