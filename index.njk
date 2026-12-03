@@ -51,10 +51,16 @@ layout: base.njk
   </div>{# /hero #}
 
   {# ── Category sections ─────────────────────────────────────────────────── #}
+  {# Three homepage-only layouts cycle across the six sections (featured →
+     grid → compact → repeat) so scrolling the homepage has some editorial
+     rhythm to it, rather than six identical 3-card rows back to back. This
+     is purely how the homepage previews each category — the category's own
+     archive page (/category/{id}/) and every article page are unchanged. #}
   {% for cat in categories %}
   {% set catArticles = allArticles | byCategory(cat.slug) | limit(3) %}
   {% if catArticles.length %}
-  <section class="category" id="{{ cat.id }}">
+  {% set layoutIndex = loop.index0 % 3 %}
+  <section class="category layout-{{ 'featured' if layoutIndex == 0 else ('compact' if layoutIndex == 2 else 'grid') }}" id="{{ cat.id }}">
     <div class="section-head">
       <h2>{{ cat.name }}</h2>
       <span class="section-meta">
@@ -62,6 +68,60 @@ layout: base.njk
         <a class="see-all" href="/category/{{ cat.id }}/">See all →</a>
       </span>
     </div>
+
+    {% if layoutIndex == 0 %}
+    {# ── Featured: one large lead story + up to two smaller stacked beside it ── #}
+    <div class="cards-featured">
+      <article class="card card-lead">
+        {% if catArticles[0].data.coverImage %}
+        <img src="{{ catArticles[0].data.coverImage }}" alt="{{ catArticles[0].data.title }}" loading="lazy" class="card-img">
+        {% else %}
+        <div class="ph r169 c1"></div>
+        {% endif %}
+        <span class="tag">{{ catArticles[0].data.category }}</span>
+        <h3><a href="{{ catArticles[0].url }}">{{ catArticles[0].data.title }}</a></h3>
+        <p class="byline">By <strong><a href="/author/{{ catArticles[0].data.author | authorSlug }}/">{{ catArticles[0].data.author }}</a></strong>{% if catArticles[0].data.authorBio %}, {{ catArticles[0].data.authorBio }}{% endif %}</p>
+        <p class="summary">{{ catArticles[0].data.excerpt | truncate(170) }}</p>
+      </article>
+      <div class="cards-featured-side">
+        {% for art in catArticles %}
+        {% if loop.index0 > 0 %}
+        <article class="card card-side">
+          {% if art.data.coverImage %}
+          <img src="{{ art.data.coverImage }}" alt="{{ art.data.title }}" loading="lazy" class="card-img">
+          {% else %}
+          <div class="ph r32 c{{ loop.index + 1 }}"></div>
+          {% endif %}
+          <span class="tag">{{ art.data.category }}</span>
+          <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+          <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong></p>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% elif layoutIndex == 2 %}
+    {# ── Compact: a tighter, faster-reading horizontal list (thumbnail + title) ── #}
+    <ol class="cards-compact">
+      {% for art in catArticles %}
+      <li>
+        {% if art.data.coverImage %}
+        <img src="{{ art.data.coverImage }}" alt="" loading="lazy" class="compact-thumb">
+        {% else %}
+        <div class="ph sq c{{ loop.index + 2 }}"></div>
+        {% endif %}
+        <div>
+          <span class="tag">{{ art.data.category }}</span>
+          <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+          <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong>{% if art.data.authorBio %}, {{ art.data.authorBio }}{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% else %}
+    {# ── Grid: the original equal 3-card layout ── #}
     <div class="cards">
       {% for art in catArticles %}
       <article class="card">
@@ -77,6 +137,8 @@ layout: base.njk
       </article>
       {% endfor %}
     </div>
+    {% endif %}
+
   </section>
   {% endif %}
   {% endfor %}

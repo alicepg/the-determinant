@@ -651,6 +651,11 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   padding: 14px 0 44px;
 }
 .category + .category { margin-top: 0; }
+/* The "featured" layout (see below) carries noticeably more visual weight
+   than the other two, so give it a slightly heavier top rule too — a small
+   cue, before you even reach the heading, that a bigger section is starting
+   (like a section break in a newspaper, not just another row). */
+.category.layout-featured { border-top-width: 5px; }
 .section-head {
   display: flex;
   align-items: baseline;
@@ -726,6 +731,81 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ---------- Homepage-only section layout: "featured" ----------
+   One big lead story (bigger image, bigger headline) with up to two
+   smaller stories stacked beside it — gives a section more visual weight
+   than a plain 3-up grid, the way a newspaper gives its lead story more
+   room than the stories next to it. */
+.cards-featured {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  gap: 36px;
+}
+.card-lead .card-img { aspect-ratio: 16 / 9; }
+.card-lead h3 {
+  font-size: 26px;
+  line-height: 1.18;
+  margin: 0 0 10px;
+}
+.card-lead .summary {
+  font-size: 16.5px;
+  -webkit-line-clamp: 3;
+}
+.cards-featured-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.card-side {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.card-side .card-img { aspect-ratio: 1 / 1; border-radius: 6px; }
+.card-side .ph { border-radius: 6px; }
+.card-side .tag { margin-top: 0; grid-column: 2; }
+.card-side h3 {
+  grid-column: 2;
+  font-size: 15.5px;
+  line-height: 1.25;
+  margin: 2px 0 6px;
+}
+.card-side .byline { grid-column: 2; font-size: 12.5px; margin-bottom: 0; }
+.card-side .card-img, .card-side .ph { grid-row: 1 / span 4; }
+
+/* ---------- Homepage-only section layout: "compact" ----------
+   A tighter, faster-reading horizontal list — small square thumbnail,
+   title and byline — a different texture/pace from the two grid-style
+   layouts, similar in spirit to the hero sidebar's "Latest" list. */
+.cards-compact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cards-compact li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cards-compact li:first-child { padding-top: 0; }
+.cards-compact li:last-child { padding-bottom: 0; border-bottom: 0; }
+.compact-thumb, .cards-compact .ph { width: 84px; height: 84px; object-fit: cover; border-radius: 6px; }
+.cards-compact .tag { margin-top: 0; }
+.cards-compact h3 {
+  margin: 4px 0 4px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17.5px;
+  line-height: 1.22;
+}
+.cards-compact .byline { margin-bottom: 0; font-size: 13px; }
 
 /* ---------- Category archive page: compact list layout ----------
    Used only on /category/{id}/ pages — thumbnail on the left, title +
@@ -1564,6 +1644,12 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   }
   .card:first-child { border-top: 0; padding-top: 0; }
   .card:last-child { padding-right: 0; }
+
+  /* "Featured" homepage layout: the side-by-side lead+small split needs a
+     wide window to read well (two legible columns) — below that, stack
+     the lead story on top and let the two smaller ones follow underneath. */
+  .cards-featured { grid-template-columns: 1fr; gap: 28px; }
+  .card-side { grid-template-columns: 76px 1fr; }
 
   .footer .cols { grid-template-columns: 1fr; gap: 22px; }
 
