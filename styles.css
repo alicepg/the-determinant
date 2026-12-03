@@ -6,16 +6,55 @@
 :root {
   --ink: #1f2124;
   --ink-soft: #55595f;
+  --ink-soft2: var(--ink-soft2);
   --ink-faint: #8a8e94;
   --rule: #d9dadc;
   --rule-dark: #1A4D8F;
   --paper: #ffffff;
   --paper-tint: #f0f4f9;
+  --paper-card: var(--paper-card);
   --accent: #014793;
+  --accent-tint: var(--accent-tint);
+  --success-tint: var(--success-tint);
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --maxw: 1200px;
   --nav-h: 52px;
+}
+
+/* ---------- Dark mode ----------
+   Toggled by adding data-theme="dark" to <html> (see the theme-toggle script
+   in base.njk). Respects the reader's OS preference on first visit, then
+   remembers their explicit choice in localStorage afterwards. */
+:root[data-theme="dark"] {
+  --ink: #e8e9eb;
+  --ink-soft: #b7bac0;
+  --ink-soft2: #c7cace;
+  --ink-faint: #868b93;
+  --rule: #33363b;
+  --rule-dark: #4E9AD8;
+  --paper: #16181b;
+  --paper-tint: #1e2126;
+  --paper-card: #232629;
+  --accent: #5b9fe6;
+  --accent-tint: #1d2a3a;
+  --success-tint: #16301f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e8e9eb;
+    --ink-soft: #b7bac0;
+    --ink-soft2: #c7cace;
+    --ink-faint: #868b93;
+    --rule: #33363b;
+    --rule-dark: #4E9AD8;
+    --paper: #16181b;
+    --paper-tint: #1e2126;
+    --paper-card: #232629;
+    --accent: #5b9fe6;
+    --accent-tint: #1d2a3a;
+    --success-tint: #16301f;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -106,6 +145,30 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
 }
 .btn-subscribe:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- Dark mode toggle ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+.theme-toggle:hover { color: var(--accent); background: var(--accent-tint); }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+}
 
 /* ---------- Masthead ---------- */
 .masthead {
@@ -242,7 +305,7 @@ a:hover { color: var(--accent); }
   text-decoration: none;
   transition: background .15s;
 }
-.search-result:hover { background: #f2f2f3; }
+.search-result:hover { background: var(--paper-card); }
 .search-result-cat {
   font: 600 11px var(--sans);
   letter-spacing: .06em;
@@ -311,7 +374,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   display: inline-block;
   font: 500 13px/1 var(--sans);
   color: var(--ink-soft);
-  background: #f2f2f3;
+  background: var(--paper-card);
   padding: 5px 12px;
   border-radius: 999px;
   text-decoration: none;
@@ -319,7 +382,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .tag-pill:hover {
   color: var(--accent);
-  background: #e6ecf5;
+  background: var(--accent-tint);
 }
 
 /* Small variant used in compact list rows (category/topic/author pages) */
@@ -334,7 +397,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   display: inline-block;
   font: 500 12px/1 var(--sans);
   color: var(--ink-soft);
-  background: #f2f2f3;
+  background: var(--paper-card);
   padding: 3px 6px;
   border-radius: 999px;
   text-decoration: none;
@@ -342,7 +405,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .tag-pill-sm:hover {
   color: var(--accent);
-  background: #e6ecf5;
+  background: var(--accent-tint);
 }
 .byline {
   font-size: 13.5px;
@@ -504,7 +567,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .card p.summary {
   margin: 0;
   font-size: 15.5px;
-  color: #3c4045;
+  color: var(--ink-soft2);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -553,7 +616,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .list-row-subtitle {
   margin: 0 0 10px;
   font-size: 15.5px;
-  color: #3c4045;
+  color: var(--ink-soft2);
   text-align: justify;
   text-align-last: left;
   display: -webkit-box;
@@ -745,7 +808,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   font-size: 13px;
   color: var(--ink-soft);
 }
-.team-bio { margin: 0; font-size: 15.5px; color: #3c4045; }
+.team-bio { margin: 0; font-size: 15.5px; color: var(--ink-soft2); }
 
 .team-join {
   border-top: 3px solid var(--rule-dark);
@@ -792,13 +855,14 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   padding: 11px 12px;
   border: 1px solid var(--rule-dark);
   font: 15px var(--sans);
-  background: #fff;
+  background: var(--paper);
+  color: var(--ink);
 }
 .sub-form button {
   padding: 11px 18px;
   border: 1px solid var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   font: 600 12px var(--sans);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -835,7 +899,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   font-style: italic;
   font-size: clamp(16px, 1.9vw, 20px);
   line-height: 1.4;
-  color: #3c4045;
+  color: var(--ink-soft2);
 }
 .article-meta {
   display: flex;
@@ -879,7 +943,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   width: 32px;
   height: 32px;
   color: var(--ink-soft);
-  background: #f2f2f3;
+  background: var(--paper-card);
   padding: 0;
   border: none;
   border-radius: 999px;
@@ -889,11 +953,11 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 }
 .share-icon:hover {
   color: var(--accent);
-  background: #e6ecf5;
+  background: var(--accent-tint);
 }
 .share-icon.share-copied {
   color: #1a7a3c;
-  background: #e3f3e8;
+  background: var(--success-tint);
 }
 /* "sms:" links only resolve on phones — hide the Messages icon on larger screens. */
 .share-icon[data-share="sms"] {
@@ -1139,7 +1203,7 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 }
 .author-box h4 { margin: 0 0 2px; font-family: var(--serif); font-size: 20px; }
 .author-box .role { margin: 0 0 8px; font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
-.author-box p { margin: 0; font-size: 15px; color: #3c4045; }
+.author-box p { margin: 0; font-size: 15px; color: var(--ink-soft2); }
 
 .back-link { display: inline-block; margin-top: 32px; }
 

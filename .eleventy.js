@@ -2,6 +2,7 @@ module.exports = function (eleventyConfig) {
   // ── Passthrough copies ────────────────────────────────────────────────────
   eleventyConfig.addPassthroughCopy("styles.css");
   eleventyConfig.addPassthroughCopy({ "public/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "public/favicon.ico": "favicon.ico" });
 
   // ── Filters ───────────────────────────────────────────────────────────────
 
