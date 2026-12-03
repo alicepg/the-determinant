@@ -197,9 +197,14 @@ a:hover { color: var(--accent); }
 .utility-menu-list a.active { background: var(--accent-tint); color: var(--accent); }
 /* :hover only for a real mouse/trackpad — on touch, :hover sticks after a tap
    until something else is tapped, which looked like two links "stuck"
-   selected at once (e.g. About AND Our Team both highlighted). */
+   selected at once (e.g. About AND Our Team both highlighted).
+   Deliberately a different, quieter treatment than .active (plain shaded
+   background, same text color) rather than reusing the blue accent —
+   using the same look for "hovered" and "the page you're actually on"
+   made both read as equally "selected" whenever the mouse happened to
+   rest over a second link, overlapping with the real active page. */
 @media (hover: hover) and (pointer: fine) {
-  .utility-menu-list a:hover { background: var(--accent-tint); color: var(--accent); }
+  .utility-menu-list a:hover:not(.active) { background: var(--paper-tint); }
 }
 .btn-subscribe {
   display: inline-block;
