@@ -145,6 +145,11 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
 }
 .btn-subscribe:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Short label shown only when the nav subscribe button needs to shrink
+   below the space the full phrase needs (see the narrow breakpoint below).
+   Other .btn-subscribe uses (404 page, contact form) use plain text, so
+   these rules have nothing to match there and don't affect them. */
+.btn-subscribe-short { display: none; }
 
 /* ---------- Dark mode toggle ---------- */
 .theme-toggle {
@@ -228,19 +233,26 @@ a:hover { color: var(--accent); }
 }
 /* When the category links don't all fit, .nav ul scrolls horizontally
    (see overflow-x: auto below) rather than wrapping — but with no visible
-   scrollbar, that looked like the last item was simply cut off. This fade
-   hints that there's more to scroll, without needing JavaScript to detect
-   scroll position. It's a fixed visual hint rather than a precise "you've
-   reached the end" indicator, which is a fine trade-off for a cue this
-   subtle. */
+   scrollbar, that looked like the last item was simply cut off. A
+   background-color fade here looked wrong whenever the active (blue) tab
+   landed near the edge, since the fade's own color bled across it. A small
+   chevron hint avoids that: it sits on its own backdrop, independent of
+   whatever tab color is underneath the scrollable row. */
 .nav .wrap::after {
-  content: "";
+  content: "›";
   position: absolute;
   top: 0;
   right: 0;
-  width: 48px;
+  width: 28px;
   height: 100%;
-  background: linear-gradient(to right, transparent, var(--paper) 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
   pointer-events: none;
 }
 .nav ul {
@@ -1391,14 +1403,19 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
 
-  /* Stack the utility bar before the edition line and search/subscribe
-     start squeezing each other into an awkward two-line wrap. */
+  /* Stack the utility bar before the edition line, but keep search and
+     subscribe small and side-by-side rather than full-width — full-width
+     made them look oversized even on an actual phone screen. */
   .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
-  .utility-right { width: 100%; flex-direction: column; align-items: stretch; }
+  .utility-right { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .site-search { flex: 1; min-width: 0; }
   .site-search-input, .site-search-input:focus { width: 100%; }
   .search-results, .search-empty { left: 0; right: 0; width: auto; }
-  .btn-subscribe { width: 100%; text-align: center; }
+  .btn-subscribe { flex-shrink: 0; padding: 8px 14px; font-size: 11.5px; white-space: nowrap; }
+  .site-search-input { min-width: 70px; }
+}
 
+@media (max-width: 640px) {
   /* On narrow screens there isn't room for the utility line, all four nav
      links and the toggle on one row. Rather than let the toggle wrap onto
      its own stray line wherever it happens to land, pin it deliberately
@@ -1440,6 +1457,15 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
      wrapped line. */
   .article-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
   .meta-right { row-gap: 4px; }
+}
+
+@media (max-width: 410px) {
+  /* Below this, the full "Subscribe to Monthly Issue" phrase and a usable
+     search box can't both fit on one line — swap to the shorter label
+     rather than letting the search box get squeezed down to just a couple
+     of characters. 410px covers standard iPhone widths (390px and up). */
+  .btn-subscribe-full { display: none; }
+  .btn-subscribe-short { display: inline; }
 }
 
 /* ============================================================
