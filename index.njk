@@ -57,9 +57,12 @@ layout: base.njk
      is purely how the homepage previews each category — the category's own
      archive page (/category/{id}/) and every article page are unchanged. #}
   {% for cat in categories %}
-  {% set catArticles = allArticles | byCategory(cat.slug) | limit(3) %}
-  {% if catArticles.length %}
   {% set layoutIndex = loop.index0 % 3 %}
+  {# The "featured" layout (one lead + a stacked side column) has room for a
+     4th article before it gets crowded; "grid" and "compact" stay capped at
+     3 as before. #}
+  {% set catArticles = allArticles | byCategory(cat.slug) | limit(4 if layoutIndex == 0 else 3) %}
+  {% if catArticles.length %}
   <section class="category layout-{{ 'featured' if layoutIndex == 0 else ('compact' if layoutIndex == 2 else 'grid') }}" id="{{ cat.id }}">
     <div class="section-head">
       <h2>{{ cat.name }}</h2>
@@ -92,9 +95,11 @@ layout: base.njk
           {% else %}
           <div class="ph r32 c{{ loop.index + 1 }}"></div>
           {% endif %}
-          <span class="tag">{{ art.data.category }}</span>
-          <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
-          <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong></p>
+          <div class="card-side-body">
+            <span class="tag">{{ art.data.category }}</span>
+            <h3><a href="{{ art.url }}">{{ art.data.title }}</a></h3>
+            <p class="byline">By <strong><a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a></strong></p>
+          </div>
         </article>
         {% endif %}
         {% endfor %}

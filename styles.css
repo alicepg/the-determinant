@@ -651,11 +651,6 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   padding: 14px 0 44px;
 }
 .category + .category { margin-top: 0; }
-/* The "featured" layout (see below) carries noticeably more visual weight
-   than the other two, so give it a slightly heavier top rule too — a small
-   cue, before you even reach the heading, that a bigger section is starting
-   (like a section break in a newspaper, not just another row). */
-.category.layout-featured { border-top-width: 5px; }
 .section-head {
   display: flex;
   align-items: baseline;
@@ -739,41 +734,51 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
    room than the stories next to it. */
 .cards-featured {
   display: grid;
-  grid-template-columns: 60fr 40fr;
+  grid-template-columns: 50fr 50fr;
   gap: 36px;
 }
 .card-lead .card-img { aspect-ratio: 16 / 9; }
 .card-lead h3 {
-  font-size: 26px;
-  line-height: 1.18;
+  font-size: 23px;
+  line-height: 1.2;
   margin: 0 0 10px;
 }
 .card-lead .summary {
-  font-size: 16.5px;
+  font-size: 16px;
   -webkit-line-clamp: 3;
 }
 .cards-featured-side {
   display: flex;
   flex-direction: column;
-  gap: 22px;
 }
 .card-side {
-  display: grid;
-  grid-template-columns: 96px 1fr;
+  display: flex;
+  align-items: flex-start;
   gap: 14px;
-  align-items: start;
+  padding: 18px 0;
 }
-.card-side .card-img { aspect-ratio: 1 / 1; border-radius: 6px; }
-.card-side .ph { border-radius: 6px; }
-.card-side .tag { margin-top: 0; grid-column: 2; }
+.card-side:first-child { padding-top: 0; }
+.card-side:last-child { padding-bottom: 0; }
+.card-side + .card-side { border-top: 1px solid var(--rule); }
+.card-side .card-img,
+.card-side .ph {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+}
+.card-side-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card-side .tag { margin-top: 0; }
 .card-side h3 {
-  grid-column: 2;
   font-size: 15.5px;
   line-height: 1.25;
   margin: 2px 0 6px;
 }
-.card-side .byline { grid-column: 2; font-size: 12.5px; margin-bottom: 0; }
-.card-side .card-img, .card-side .ph { grid-row: 1 / span 4; }
+.card-side .byline { font-size: 12.5px; margin-bottom: 0; }
 
 /* ---------- Homepage-only section layout: "compact" ----------
    A tighter, faster-reading horizontal list — small square thumbnail,
@@ -1649,7 +1654,8 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
      wide window to read well (two legible columns) — below that, stack
      the lead story on top and let the two smaller ones follow underneath. */
   .cards-featured { grid-template-columns: 1fr; gap: 28px; }
-  .card-side { grid-template-columns: 76px 1fr; }
+  .cards-featured-side { height: auto; }
+  .card-side .card-img, .card-side .ph { width: 76px; }
 
   .footer .cols { grid-template-columns: 1fr; gap: 22px; }
 
