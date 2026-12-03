@@ -58,6 +58,7 @@ Click **Save**. If **Published** is ON, the article will appear on the site with
 | **Image Credit** | No | Photographer or source credit |
 | **Excerpt** | Yes | 1–2 sentences shown on cards and in the article subtitle. Keep it under 200 characters. |
 | **Read Time** | No | Estimated minutes, e.g. `4` |
+| **Read Next — Hand-picked** | No | See "Choosing Your Own 'Read Next' Articles" below |
 | **Sources** | No | See "Adding Sources / Citations" below |
 | **Article Body** | Yes | The full article text |
 
@@ -76,6 +77,27 @@ If your article cites sources, you can list them in the **Sources** field and th
    - **Link** — optional, but recommended so readers can check the source
 3. The site builds the citation from these fields in the order: Author(s) (Year). Title. *Publication*. Link.
 4. Sources are optional — articles without any just won't show a References section.
+
+---
+
+## Choosing Your Own "Read Next" Articles
+
+Every article page has a "Read next" box in the sidebar suggesting a few other articles to read. By default, the site picks these automatically — it looks for articles that share topics or a category with the one being read, and fills in with recent articles if needed. Most of the time, you don't need to touch this.
+
+Occasionally you'll want to hand-pick what shows there instead — for example, to pair a news piece with a related op-ed, or to cross-promote a specific series. That's what the **Read Next — Hand-picked** field is for.
+
+1. Open the article whose "Read next" box you want to control.
+2. Find the **Read Next — Hand-picked** field (near Read Time, before Sources).
+3. Add one entry per article you want to feature, typing its **filename** — not its title. The filename is the short, dashed version of the title used in its URL.
+   - To find it: open the article you want to link to, look at its web address once published (e.g. `thedeterminant.se/articles/antibiotic-resistance-nordic/`), and use the part between `/articles/` and the final `/` — here, `antibiotic-resistance-nordic`.
+   - Alternatively, ask the web editor to look it up for you.
+4. List them in the order you want them to appear (up to 4 is sensible — more than that will just show the same number of slots and crowd the box).
+5. Save. The sidebar will show exactly the articles you listed, in that order — it will not mix in any automatic picks.
+6. To go back to automatic picks, delete everything from this field and save.
+
+**Tips:**
+- A typo in a filename (or linking to an article that's unpublished) just means that one pick is silently skipped — double-check the slug if an article you picked isn't showing up.
+- This only affects the sidebar of the article you're editing. If you want two articles to link to each other, you'll need to set this field on both.
 
 ---
 
@@ -177,6 +199,24 @@ Avoid editing the same article simultaneously. Changes are saved to GitHub and t
 
 **Where are images stored?**
 Images you upload go into the `public/images` folder in the GitHub repository and are served from the site at `/images/[filename]`.
+
+---
+
+## Previewing an Article Before It Goes Live
+
+Pages CMS doesn't have a one-click "preview" button — when you click Save with **Published** ON, the change is committed to GitHub and goes live on the real site within a couple of minutes. For most day-to-day edits, that's fine: if something looks wrong once it's live, just fix it and save again, or toggle Published back to OFF to pull it down.
+
+For something you really want to check privately first (a long or sensitive piece, lots of photos to review, a second person proofreading before anyone else sees it), the underlying tools *do* support a private-preview workflow — but it uses **git branches**, which is a developer concept, and doing it requires a few steps outside Pages CMS itself. Here's how it works, so a technical collaborator (or a future web editor comfortable with GitHub) can set it up:
+
+**The idea:** Cloudflare Pages (which hosts this site) automatically builds a separate, private preview website for any branch other than `main` — with its own `*.pages.dev` web address that isn't linked from the real site or indexed by search engines. `main` is what's "live" at thedeterminant.se. So writing to a different branch instead of `main` gives you a private preview, automatically, with no extra setup on the Cloudflare side.
+
+**What this means in practice:**
+1. Someone comfortable with GitHub creates a new branch off `main` (e.g. `git checkout -b draft-review`) and pushes it to GitHub.
+2. Cloudflare Pages detects the new branch and builds a preview automatically — the web editor can find its `*.pages.dev` link in the **Cloudflare Pages dashboard → your project → Deployments** (it's listed next to the branch name).
+3. Draft content gets committed to that branch instead of `main` — either by editing files directly in GitHub/locally, or by pointing Pages CMS at that branch if it supports adding the same repository again with a different branch selected (this is the one piece we haven't personally tested end-to-end — confirm it works before relying on it for a real deadline).
+4. Once the draft is approved, merging that branch into `main` on GitHub (a button on the Pull Request page) publishes it to the real site within a couple of minutes, same as any other change.
+
+**Our honest recommendation:** because step 3 needs confirming, and because this whole workflow assumes comfort with GitHub branches, it's probably more trouble than it's worth for routine articles — the ordinary "save with Published OFF, then flip it ON when ready" flow already covers most needs, just without a shareable preview link. Reach for the branch approach only for the rare high-stakes piece, and loop in whoever manages the Cloudflare Pages account to confirm the Pages-CMS-to-branch step before you depend on it.
 
 ---
 

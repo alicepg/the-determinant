@@ -157,6 +157,10 @@ content:
       - name: readTime
         label: "Read Time (minutes)"
         type: number
+      - name: relatedArticles
+        label: "Read Next — Hand-picked (optional; leave empty to auto-pick by topic/category). Type the exact filename of each article, without .md — e.g. antibiotic-resistance-nordic. Find the filename in this article's URL in the collection list above."
+        type: string
+        list: true
       - name: sources
         label: "Sources (shown as an APA reference list at the end of the article)"
         type: object

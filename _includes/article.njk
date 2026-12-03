@@ -59,22 +59,35 @@ layout: base.njk
     </div>
   </div>
 
-  {# ── Two-column layout: article content on the left, Read next sidebar on the right ── #}
+  {# ── Two-column layout: article content on the left, Read next sidebar on the right ──
+     Editors can hand-pick the Read Next list via the "relatedArticles" field in PagesCMS
+     (a list of article filenames/slugs). When set, those articles are used, in the order
+     given, skipping any that are missing, unpublished, or this same article. When left
+     empty, it falls back to the automatic topic/category matching below. ── #}
   {% set others = collections.articles | publishedOnly | excludeUrl(page.url) %}
-  {% set bytopic = others | byAnyTopic(topics) if topics and topics.length else [] %}
-  {% set samecat = others | byCategory(category) %}
-  {# Related reads: topic matches first (most shared topics first), then same-category,
-     then anything recent — filled up to 4 total with no duplicate articles. #}
   {% set readnext = [] %}
-  {% for art in bytopic %}
-    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
-  {% endfor %}
-  {% for art in samecat %}
-    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
-  {% endfor %}
-  {% for art in others %}
-    {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
-  {% endfor %}
+  {% if relatedArticles and relatedArticles.length %}
+    {% for slug in relatedArticles %}
+      {% for art in others %}
+        {% if art.fileSlug == slug and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
+  {% if readnext.length == 0 %}
+    {% set bytopic = others | byAnyTopic(topics) if topics and topics.length else [] %}
+    {% set samecat = others | byCategory(category) %}
+    {# Related reads: topic matches first (most shared topics first), then same-category,
+       then anything recent — filled up to 4 total with no duplicate articles. #}
+    {% for art in bytopic %}
+      {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+    {% endfor %}
+    {% for art in samecat %}
+      {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+    {% endfor %}
+    {% for art in others %}
+      {% if readnext | length < 4 and art not in readnext %}{% set readnext = (readnext.push(art), readnext) %}{% endif %}
+    {% endfor %}
+  {% endif %}
 
   <div class="article-layout">
     <article>
@@ -109,10 +122,18 @@ layout: base.njk
         <h2>References</h2>
         <ol>
           {% for s in sources %}
+          {% set citationText %}{% if s.authors %}{{ s.authors }} {% endif %}{% if s.year %}({{ s.year }}). {% endif %}{% if s.title %}{{ s.title }}. {% endif %}{% if s.source %}{{ s.source }}.{% endif %}{% if s.url %} {{ s.url }}{% endif %}{% endset %}
           <li>
             <div class="ref-body">
               <span class="ref-citation">{% if s.authors %}{{ s.authors }} {% endif %}{% if s.year %}({{ s.year }}). {% endif %}{% if s.title %}{{ s.title }}. {% endif %}{% if s.source %}<em>{{ s.source }}</em>.{% endif %}</span>
-              {% if s.url %}<a class="ref-link" href="{{ s.url }}" target="_blank" rel="noopener">View source →</a>{% endif %}
+              <div class="ref-actions">
+                {% if s.url %}<a class="ref-link" href="{{ s.url }}" target="_blank" rel="noopener">View source →</a>{% endif %}
+                <button type="button" class="ref-copy" data-citation="{{ citationText | trim }}" aria-label="Copy citation" title="Copy citation">
+                  <svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Copy citation</span>
+                </button>
+              </div>
             </div>
           </li>
           {% endfor %}
@@ -240,6 +261,38 @@ layout: base.njk
           });
         });
       }
+    })();
+  </script>
+
+  <script>
+    // "Copy citation" buttons in References — copies the plain-text APA
+    // citation (built server-side so it always matches what's on screen)
+    // to the clipboard, with the same icon-swap confirmation as Copy Link.
+    (function () {
+      var checkIconHTML = '<svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      document.querySelectorAll('.ref-copy').forEach(function (btn) {
+        var defaultHTML = btn.innerHTML;
+        var defaultLabel = 'Copy citation';
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-citation') || '';
+          var reset = function () {
+            btn.innerHTML = defaultHTML;
+            btn.classList.remove('ref-copied');
+            btn.setAttribute('title', defaultLabel);
+            btn.setAttribute('aria-label', defaultLabel);
+          };
+          navigator.clipboard.writeText(text).then(function () {
+            btn.innerHTML = checkIconHTML + '<span>Copied!</span>';
+            btn.classList.add('ref-copied');
+            btn.setAttribute('title', 'Copied!');
+            btn.setAttribute('aria-label', 'Copied!');
+            setTimeout(reset, 1800);
+          }).catch(function () {
+            btn.setAttribute('title', 'Press Ctrl/Cmd+C to copy');
+            setTimeout(reset, 1800);
+          });
+        });
+      });
     })();
   </script>
 

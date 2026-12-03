@@ -664,6 +664,42 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   max-width: 68ch;
 }
 
+/* ---------- 404 / not found page ---------- */
+.not-found {
+  padding: 80px 0 100px;
+  max-width: 56ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.not-found-eyebrow {
+  margin: 0 0 8px;
+  font: 700 13px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.not-found-title {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.not-found-lead {
+  margin: 0 0 32px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.not-found .btn-subscribe {
+  display: inline-block;
+}
+@media (max-width: 640px) {
+  .not-found { padding: 56px 0 72px; }
+  .not-found-title { font-size: 32px; }
+}
+
 /* ---------- Page title (category, topic, etc.) ---------- */
 .page-title {
   margin: 0 0 8px;
@@ -1165,15 +1201,38 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 .references em { font-style: italic; color: var(--ink); }
 .references .ref-body { min-width: 0; }
 .references .ref-citation { display: block; }
+.references .ref-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
 .references .ref-link {
   display: inline-block;
-  margin-top: 4px;
   color: var(--accent);
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
 }
 .references .ref-link:hover { text-decoration: underline; }
+.ref-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  font: 600 13px var(--sans);
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s;
+}
+.ref-copy:hover { color: var(--accent); }
+.ref-copy .icon-check { display: none; }
+.ref-copy.ref-copied { color: var(--accent); }
+.ref-copy.ref-copied .icon-copy { display: none; }
+.ref-copy.ref-copied .icon-check { display: inline-flex; }
 
 .author-box {
   display: grid;
@@ -1271,4 +1330,68 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .article-body p { font-size: 18px; }
   .team-grid { grid-template-columns: 1fr; }
   .read-next-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Print — mainly for article pages: strips site chrome (nav,
+   search, theme toggle, share row, sidebar, footer) so what
+   prints is the headline, byline, body and references; forces
+   light-mode colors regardless of the reader's dark-mode choice;
+   and asks the browser for sensible page breaks.
+   ============================================================ */
+@media print {
+  /* Force light-mode palette for print, whatever theme is active on screen. */
+  :root, :root[data-theme="dark"] {
+    --ink: #1a1c1e;
+    --ink-soft: #4a4e54;
+    --ink-soft2: #3c4045;
+    --ink-faint: #767b82;
+    --rule: #d8dadd;
+    --paper: #fff;
+    --paper-tint: #fff;
+    --paper-card: #fff;
+    --accent: #014793;
+    --accent-tint: #e6ecf5;
+  }
+
+  body { background: #fff; font-size: 12pt; }
+
+  /* Site chrome not useful on paper */
+  .utility,
+  .nav,
+  .reading-progress,
+  .share-row,
+  .read-next-sidebar,
+  .footer,
+  .crumbs,
+  .back-link,
+  .search-results,
+  .search-empty { display: none !important; }
+
+  /* Masthead: keep the logo/title as a letterhead, drop the tagline rule/spacing */
+  .masthead { padding: 0 0 12px; border: none; }
+  .double-rule { display: none; }
+
+  /* Article fills the page width — no sidebar column, no max-width constraints */
+  .article-layout { display: block; }
+  .article-wrap, .wrap { max-width: none; padding: 0; margin: 0; }
+
+  a { color: var(--ink); text-decoration: none; }
+  .article-body a,
+  .references a { text-decoration: underline; color: var(--ink); }
+
+  /* Show link URLs after external links in the body and references,
+     since a reader can't click on paper */
+  .article-body a[href^="http"]::after,
+  .references .ref-link[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: var(--ink-faint);
+  }
+
+  h1, h2, h3, figure, .author-box { break-inside: avoid; }
+  .article-body p, .references li { break-inside: avoid; }
+  .featured img { max-width: 100%; }
+
+  .ref-copy { display: none; }
 }
