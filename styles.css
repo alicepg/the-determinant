@@ -1464,6 +1464,14 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .utility .edition { font-size: 12px; line-height: 1.4; }
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
+  .masthead h1 {
+    /* Below 640px the masthead's usual clamp(44px, 4.9vw, 68px) floor (44px)
+       is too wide for "DETERMINANT" next to the logo — it was overflowing
+       the screen (text running past the right edge) on real phones. Give
+       true phone widths their own smaller, still-responsive range that
+       actually fits: tested to stay inside the viewport down to 320px. */
+    font-size: clamp(26px, 8.5vw, 36px);
+  }
   .nav ul { justify-content: flex-start; }
   .nav a { padding: 0 12px; }
   .section-head { flex-direction: column; gap: 4px; }
