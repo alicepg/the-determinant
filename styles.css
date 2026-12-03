@@ -756,6 +756,11 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   align-items: flex-start;
   gap: 14px;
   padding: 18px 0;
+  /* Side cards stack vertically here, not side-by-side like the plain .card
+     grid, so the left border .card normally uses to divide neighbors in a
+     row doesn't apply — it was showing up as a stray vertical line down the
+     left edge of every side card after the first. */
+  border-left: 0;
 }
 .card-side:first-child { padding-top: 0; }
 .card-side:last-child { padding-bottom: 0; }
