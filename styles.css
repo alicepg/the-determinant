@@ -653,7 +653,13 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .category + .category { margin-top: 0; }
 .section-head {
   display: flex;
-  align-items: baseline;
+  /* Was baseline — lines up text by font baseline, which for a big serif
+     heading next to much smaller sans meta text left the small text sitting
+     low in the row (its baseline matches the heading's, but the heading's
+     tall letterforms make that look off-center, with more space above the
+     blurb than below it). Centering keeps both blocks vertically centered
+     in the row regardless of font size difference. */
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 22px;
@@ -668,7 +674,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .section-head .section-meta {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   justify-content: flex-end;
