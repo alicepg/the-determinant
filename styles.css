@@ -171,7 +171,9 @@ a:hover { color: var(--accent); }
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
   padding: 6px;
-  z-index: 50;
+  /* Above .nav (the sticky category bar, z-index: 200), which otherwise
+     rendered on top of this and clipped its bottom items from view. */
+  z-index: 250;
 }
 .utility-menu-list a {
   padding: 9px 12px;
@@ -1456,7 +1458,11 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
      treatment (below) is reserved for genuinely narrow/phone widths —
      stacking too early made a merely-resized browser window look like a
      cramped mobile layout. */
-  .utility .wrap { flex-wrap: wrap; row-gap: 12px; padding: 10px 0; }
+  /* padding-left/right kept at 24px (matching the plain .wrap rule) for the
+     same reason as the phone breakpoint below — this more specific selector
+     would otherwise zero out the side gutters and pin Subscribe flush to
+     the true window edge instead of lining up with the content below. */
+  .utility .wrap { flex-wrap: wrap; row-gap: 12px; padding: 10px 24px; }
   .site-search-input, .site-search-input:focus { width: 180px; }
   .btn-subscribe { padding: 8px 16px; font-size: 12.5px; width: auto; }
 
@@ -1492,7 +1498,13 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
      a small search box and a small Subscribe button on the right. Nothing
      stacks or wraps to a second row here — that's what made the bar tall
      before. */
-  .utility .wrap { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+  /* padding-left/right repeated explicitly (matching the plain .wrap rule
+     above) because this more specific selector would otherwise override
+     the shorthand "padding: 0 16px" with browser-default 0 on the sides —
+     that's what made the hamburger and Subscribe button sit flush against
+     the true screen edge instead of lining up with the masthead/content
+     below. */
+  .utility .wrap { flex-wrap: nowrap; padding: 8px 16px; gap: 6px; }
   .utility .edition { gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
   .utility .edition strong { font-size: 11px; white-space: nowrap; }
 
