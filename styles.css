@@ -190,8 +190,12 @@ a:hover { color: var(--accent); }
   text-decoration: none;
 }
 .masthead-logo {
-  width: 119px;
-  height: 155px;
+  /* Scales down together with .masthead h1's clamp(44px, 4.9vw, 68px) so the
+     logo and title keep the same size relationship at every width, instead
+     of the title shrinking on its own while the logo stayed fixed — which
+     made the logo look oversized next to the title at in-between widths. */
+  width: clamp(77px, 8.6vw, 119px);
+  height: clamp(100px, 11.2vw, 155px);
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -200,7 +204,17 @@ a:hover { color: var(--accent); }
   margin: 0;
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(32px, 6vw, 68px);
+  /* Was clamp(32px, 6vw, 68px) — a 6vw slope is much steeper than the rest of
+     the page's headings (article titles use clamp(28px, 3.4vw, 38px)), so
+     this title shrank much faster than everything around it as the window
+     narrowed, making it look too small relative to the rest of the page at
+     in-between widths even though it was fine at full screen and at the
+     small fixed phone size. Flattened to a 4.9vw slope (still proportionally
+     steeper since this title's range, 44-68px, is larger than article
+     titles' 28-38px, but it now reaches its floor at a comparably narrow
+     width instead of much sooner) so it scales down at roughly the same
+     rate as the rest of the content. */
+  font-size: clamp(44px, 4.9vw, 68px);
   line-height: 1;
   letter-spacing: .01em;
   text-transform: uppercase;
@@ -208,7 +222,7 @@ a:hover { color: var(--accent); }
 }
 .masthead .tagline {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: clamp(11px, .9vw, 13px);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--ink-soft);
