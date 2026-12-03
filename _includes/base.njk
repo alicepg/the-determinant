@@ -268,8 +268,26 @@
     (function () {
       if (window.location.pathname !== '/') return;
       var links = document.querySelectorAll('.nav a');
+      var navList = document.getElementById('nav-scroll');
       var map = {};
       links.forEach(function (a) { map[a.getAttribute('data-nav-id')] = a; });
+
+      // As the active category changes while scrolling the homepage, keep
+      // the nav bar itself scrolled so the highlighted item stays visible —
+      // otherwise it can land past the chevron, out of view, with nothing
+      // showing it's active until the chevron or a swipe reveals it.
+      // Phone/small-window only (matches the site's existing "small
+      // browser" breakpoint) — on a full-size desktop window this doesn't
+      // auto-scroll the bar; hovering (separate script below) covers that.
+      function revealActive(link) {
+        if (!navList || !link) return;
+        if (window.innerWidth > 960) return;
+        var listRect = navList.getBoundingClientRect();
+        var linkRect = link.getBoundingClientRect();
+        var isVisible = linkRect.left >= listRect.left - 1 && linkRect.right <= listRect.right + 1;
+        if (!isVisible) link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
       var sections = document.querySelectorAll('section.category');
       if (!('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (entries) {
@@ -277,7 +295,7 @@
           if (e.isIntersecting) {
             links.forEach(function (a) { a.classList.remove('active'); });
             var l = map[e.target.id];
-            if (l) l.classList.add('active');
+            if (l) { l.classList.add('active'); revealActive(l); }
           }
         });
       }, { rootMargin: '-30% 0px -60% 0px' });
@@ -285,7 +303,7 @@
       window.addEventListener('scroll', function () {
         if (window.scrollY < 300) {
           links.forEach(function (a) { a.classList.remove('active'); });
-          if (map['']) map[''].classList.add('active');
+          if (map['']) { map[''].classList.add('active'); revealActive(map['']); }
         }
       }, { passive: true });
     })();
