@@ -167,6 +167,21 @@
       });
       list.addEventListener('scroll', updateHint, { passive: true });
       window.addEventListener('resize', updateHint);
+
+      // On a category page reached by clicking a nav item scrolled off to
+      // the right (past the chevron), the list otherwise always opens
+      // scrolled back to the start, so the now-active category is out of
+      // view and the bar looks like it's still on Home until the chevron
+      // is clicked again. Jump the list straight to the active item,
+      // instantly (no animation) so it's correct the moment the page shows.
+      var active = list.querySelector('a.active');
+      if (active) {
+        var listRect = list.getBoundingClientRect();
+        var activeRect = active.getBoundingClientRect();
+        var isVisible = activeRect.left >= listRect.left && activeRect.right <= listRect.right;
+        if (!isVisible) active.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+      }
+
       updateHint();
     })();
   </script>
