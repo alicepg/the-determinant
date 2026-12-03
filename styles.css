@@ -570,7 +570,12 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .cover .byline { margin-bottom: 14px; }
 .cover .excerpt {
   font-size: 18px;
-  color: #34373b;
+  /* Was a hardcoded grey (#34373b) — same value in both themes, so in dark
+     mode it stayed dark grey instead of flipping light like the rest of
+     the cover story's text (h2, byline) does. var(--ink-soft2) is the same
+     "soft secondary text" variable already used for this elsewhere on the
+     site, and it correctly switches per theme. */
+  color: var(--ink-soft2);
   margin: 0 0 16px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
