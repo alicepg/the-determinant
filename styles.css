@@ -1453,18 +1453,23 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
    ========================================================== */
 @media (max-width: 960px) {
   /* Tablet / narrow-desktop window: there's still plenty of width here
-     (this isn't a phone), so keep the search box and subscribe button
-     inline and just let them shrink a bit here. The full-width stacked
-     treatment (below) is reserved for genuinely narrow/phone widths —
-     stacking too early made a merely-resized browser window look like a
-     cramped mobile layout. */
+     (this isn't a phone), but not enough for the full "Subscribe to
+     Monthly Issue" + full search box without wrapping to a second,
+     cramped-looking row. Instead of wrapping, shrink search/subscribe the
+     same way phone width does (just a bit roomier, since there's more
+     space here) and move the toggle over by the links — same one-thin-line
+     approach as phone, just less compact. */
   /* padding-left/right kept at 24px (matching the plain .wrap rule) for the
      same reason as the phone breakpoint below — this more specific selector
      would otherwise zero out the side gutters and pin Subscribe flush to
      the true window edge instead of lining up with the content below. */
-  .utility .wrap { flex-wrap: wrap; row-gap: 12px; padding: 10px 24px; }
-  .site-search-input, .site-search-input:focus { width: 180px; }
-  .btn-subscribe { padding: 8px 16px; font-size: 12.5px; width: auto; }
+  .utility .wrap { flex-wrap: nowrap; padding: 10px 24px; gap: 10px; }
+  .utility .theme-toggle { order: -1; flex-shrink: 0; }
+  .site-search { flex: 1; min-width: 0; max-width: 160px; }
+  .site-search-input, .site-search-input:focus { width: 100%; min-width: 0; }
+  .btn-subscribe { padding: 8px 14px; font-size: 11.5px; width: auto; flex-shrink: 0; white-space: nowrap; }
+  .btn-subscribe-full { display: none; }
+  .btn-subscribe-short { display: inline; }
 
   .hero { grid-template-columns: 1fr; }
   .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
@@ -1504,9 +1509,19 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
      that's what made the hamburger and Subscribe button sit flush against
      the true screen edge instead of lining up with the masthead/content
      below. */
-  .utility .wrap { flex-wrap: nowrap; padding: 8px 16px; gap: 6px; }
-  .utility .edition { gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+  .utility .wrap { flex-wrap: nowrap; padding: 8px 16px; gap: 4px; }
+  .utility .edition { gap: 5px; flex-wrap: nowrap; flex-shrink: 0; order: -1; }
   .utility .edition strong { font-size: 11px; white-space: nowrap; }
+
+  /* The toggle is a direct child of .wrap (a sibling of .edition and
+     .utility-right) so it can be freely repositioned per breakpoint. On
+     full screen / narrowed desktop it sits in natural DOM order, right
+     before the search box. On phone, pull it back next to the ≡ menu and
+     Vol./Issue on the left (order: -1, matching .edition, puts it right
+     after .edition — i.e. right after "Vol. 1 · Issue 1" — in the overall
+     left-to-right flow) instead of out by the search box, where there
+     isn't room for it on one thin line anyway. */
+  .utility .theme-toggle { order: -1; flex-shrink: 0; }
 
   /* Swap the long "Vol. 1, Issue 1 · Monthly Edition" for the short
      "Vol. 1 · Issue 1" — there's no room for "Monthly Edition" on a
@@ -1518,17 +1533,17 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .utility-nav { display: none; }
   .utility-menu { display: block; }
 
-  .utility-right { gap: 5px; }
-  .site-search { flex: 1; min-width: 0; max-width: 74px; }
+  .utility-right { gap: 4px; }
+  .site-search { flex: 1; min-width: 0; max-width: 62px; }
   .site-search-input, .site-search-input:focus {
     width: 100%;
     min-width: 0;
-    padding: 6px 6px 6px 26px;
+    padding: 6px 6px 6px 24px;
     font-size: 11px;
   }
-  .site-search-icon { display: block; left: 8px; }
+  .site-search-icon { display: block; left: 7px; width: 13px; height: 13px; }
   .search-results, .search-empty { left: auto; right: 0; width: 220px; }
-  .btn-subscribe { flex-shrink: 0; padding: 7px 8px; font-size: 10px; white-space: nowrap; }
+  .btn-subscribe { flex-shrink: 0; padding: 7px 6px; font-size: 9.5px; white-space: nowrap; }
 
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
