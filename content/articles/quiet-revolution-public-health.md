@@ -5,9 +5,9 @@ title: >-
 category: Global Perspectives
 volume: Vol. 1 - Autumn 2026
 topics:
+  - Epidemiology
   - Opinion
-  - Campus Life
-  - Interview
+  - Health Policy
 date: 2026-11-17
 author: Elin Andersson
 authorBio: MSc Public Health Science '28 · Features Editor
