@@ -123,7 +123,14 @@ a:hover { color: var(--accent); }
 .utility .wrap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* flex-start, not space-between: space-between would spread .edition,
+     .theme-toggle and .utility-right apart evenly across the whole bar
+     (on a wide screen that put the toggle floating in the middle, nowhere
+     near the search box). Push just the toggle (and everything after it,
+     since margin-left: auto on a flex item also carries the rest of the
+     row along with it) to the right with auto margin instead, so the
+     toggle stays hugged right up against the search box every time. */
+  justify-content: flex-start;
   gap: 16px;
   min-height: 42px;
 }
@@ -224,6 +231,12 @@ a:hover { color: var(--accent); }
   transition: color .15s, background .15s;
 }
 .theme-toggle:hover { color: var(--accent); background: var(--accent-tint); }
+/* In the utility bar specifically (not elsewhere .theme-toggle is reused):
+   pushes itself — and .utility-right right along with it, since this is
+   the only auto margin in the row — all the way to the right edge, so the
+   toggle always sits hugged directly against the search box instead of
+   floating wherever space-between would otherwise land it. */
+.utility .theme-toggle { margin-left: auto; }
 .theme-toggle .icon-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }

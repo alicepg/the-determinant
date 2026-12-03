@@ -290,16 +290,17 @@
   </script>
 
   <script>
-    // On a narrow/phone screen the search box shrinks to just an icon's
-    // width, so the full "Search articles, authors, keywords…" placeholder
-    // only ever shows as clipped, half-visible text. Swap in a short
-    // placeholder there instead (the icon already says "this is search").
+    // Below the 1300px compact-bar breakpoint (see styles.css) the search
+    // box shrinks and shows the icon instead of "Search articles, authors,
+    // keywords…", so just "Search…" next to the icon is what actually fits
+    // and reads cleanly — the full placeholder only ever showed there as
+    // clipped, half-visible text.
     (function () {
       var input = document.getElementById('search-input');
       if (!input) return;
       var fullPlaceholder = input.getAttribute('placeholder');
       var shortPlaceholder = 'Search…';
-      var mq = window.matchMedia('(max-width: 640px)');
+      var mq = window.matchMedia('(max-width: 1300px)');
       function update() {
         input.setAttribute('placeholder', mq.matches ? shortPlaceholder : fullPlaceholder);
       }
