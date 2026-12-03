@@ -132,7 +132,7 @@
   {# ── Sticky navigation ────────────────────────────────────────────────── #}
   <nav class="nav" aria-label="Categories">
     <div class="wrap">
-      <ul>
+      <ul id="nav-scroll">
         <li><a href="/" data-nav-id="" {% if page.url == "/" %}class="active"{% endif %}>Home</a></li>
         {% for cat in categories %}
         <li>
@@ -143,8 +143,33 @@
         </li>
         {% endfor %}
       </ul>
+      <button type="button" class="nav-scroll-hint" id="nav-scroll-hint" aria-label="Scroll to see more categories">›</button>
     </div>
   </nav>
+  <script>
+    // The category list scrolls sideways when it doesn't all fit. The
+    // chevron hints at that — make it actually do something when clicked
+    // (people's instinct is to tap it), and hide it once there's nothing
+    // left to scroll to, so it never looks clickable with no effect.
+    (function () {
+      var list = document.getElementById('nav-scroll');
+      var hint = document.getElementById('nav-scroll-hint');
+      if (!list || !hint) return;
+
+      function updateHint() {
+        var hasOverflow = list.scrollWidth > list.clientWidth + 1;
+        var atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+        hint.hidden = !hasOverflow || atEnd;
+      }
+
+      hint.addEventListener('click', function () {
+        list.scrollBy({ left: 160, behavior: 'smooth' });
+      });
+      list.addEventListener('scroll', updateHint, { passive: true });
+      window.addEventListener('resize', updateHint);
+      updateHint();
+    })();
+  </script>
 
   {# ── Page content ─────────────────────────────────────────────────────── #}
   {{ content | safe }}

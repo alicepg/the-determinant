@@ -231,15 +231,17 @@ a:hover { color: var(--accent); }
   align-items: center;
   position: relative;
 }
-/* When the category links don't all fit, .nav ul scrolls horizontally
+/* When the category links don't all fit, #nav-scroll scrolls horizontally
    (see overflow-x: auto below) rather than wrapping — but with no visible
-   scrollbar, that looked like the last item was simply cut off. A
-   background-color fade here looked wrong whenever the active (blue) tab
-   landed near the edge, since the fade's own color bled across it. A small
-   chevron hint avoids that: it sits on its own backdrop, independent of
-   whatever tab color is underneath the scrollable row. */
-.nav .wrap::after {
-  content: "›";
+   scrollbar, that looked like the last item was simply cut off. The
+   chevron button hints at that and actually scrolls the list on click
+   (people's instinct is to tap a thing that looks clickable) — see the
+   script by the nav markup, which also hides it once there's nothing
+   left to scroll to. A background-color fade here looked wrong whenever
+   the active (blue) tab landed near the edge, since the fade's own color
+   bled across it; this button sits on its own solid backdrop instead,
+   independent of whatever tab color is underneath the scrollable row. */
+.nav-scroll-hint {
   position: absolute;
   top: 0;
   right: 0;
@@ -248,13 +250,19 @@ a:hover { color: var(--accent); }
   display: flex;
   align-items: center;
   justify-content: center;
+  font: inherit;
   font-size: 18px;
   font-weight: 600;
+  line-height: 1;
   color: var(--ink-faint);
   background: var(--paper);
+  border: none;
   border-left: 1px solid var(--rule);
-  pointer-events: none;
+  cursor: pointer;
+  padding: 0;
 }
+.nav-scroll-hint:hover { color: var(--accent); }
+.nav-scroll-hint[hidden] { display: none; }
 .nav ul {
   list-style: none;
   margin: 0;
