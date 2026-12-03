@@ -960,6 +960,12 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .meta-sep {
   color: var(--rule);
 }
+.meta-chunk {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
 
 .share-row {
   display: flex;
@@ -1287,11 +1293,21 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 @media (max-width: 960px) {
   /* Stack the utility bar before the edition line and search/subscribe
      start squeezing each other into an awkward two-line wrap. */
-  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; position: relative; }
   .utility-right { width: 100%; flex-direction: column; align-items: stretch; }
   .site-search-input, .site-search-input:focus { width: 100%; }
   .search-results, .search-empty { left: 0; right: 0; width: auto; }
   .btn-subscribe { width: 100%; text-align: center; }
+
+  /* Pin the theme toggle to the top-right corner, level with the edition
+     line (Archive / Our Team), instead of letting it fall into the
+     stacked search/subscribe column below. */
+  .theme-toggle {
+    position: absolute;
+    top: 10px;
+    right: 0;
+  }
+  .utility .edition { padding-right: 44px; }
 
   .hero { grid-template-columns: 1fr; }
   .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
@@ -1330,6 +1346,13 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
   .article-body p { font-size: 18px; }
   .team-grid { grid-template-columns: 1fr; }
   .read-next-grid { grid-template-columns: 1fr; }
+
+  /* Article meta line: stack the byline above the Vol./date/read-time
+     group instead of letting them squeeze onto the same row, where a
+     "|" separator could end up stranded alone at the start of a
+     wrapped line. */
+  .article-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .meta-right { row-gap: 4px; }
 }
 
 /* ============================================================

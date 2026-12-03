@@ -22,9 +22,9 @@ layout: base.njk
     <div class="article-meta">
       <span>By <strong><a href="/author/{{ author | authorSlug }}/">{{ author }}</a></strong></span>
       <span class="meta-right">
-        {% if volume %}<span><a href="/archive/">{{ volume }}</a></span><span class="meta-sep">|</span>{% endif %}
-        <time datetime="{{ date | dateISO }}">{{ date | dateDisplay }}</time>
-        {% if readTime %}<span class="meta-sep">|</span><span>{{ readTime }} min read</span>{% endif %}
+        {% if volume %}<span class="meta-chunk"><a href="/archive/">{{ volume }}</a></span>{% endif %}
+        <span class="meta-chunk">{% if volume %}<span class="meta-sep">|</span>{% endif %}<time datetime="{{ date | dateISO }}">{{ date | dateDisplay }}</time></span>
+        {% if readTime %}<span class="meta-chunk"><span class="meta-sep">|</span>{{ readTime }} min read</span>{% endif %}
       </span>
     </div>
 
