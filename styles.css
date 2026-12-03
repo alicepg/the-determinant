@@ -37,7 +37,12 @@
   --paper-tint: #1e2126;
   --paper-card: #232629;
   --accent: #4a8fdb;
-  --accent-tint: #16283b;
+  /* Was #16283b — low enough blue saturation relative to its green/red
+     channels that against the near-black page it could read as a muddy
+     teal/green rather than a clearly blue tint. This value is blended
+     directly from --accent itself (so it's unambiguously "a dark version
+     of the same blue"), just lightly lifted off the pure-black background. */
+  --accent-tint: #253951;
   --success-tint: #16301f;
 }
 @media (prefers-color-scheme: dark) {
@@ -52,7 +57,7 @@
     --paper-tint: #1e2126;
     --paper-card: #232629;
     --accent: #4a8fdb;
-    --accent-tint: #16283b;
+    --accent-tint: #253951;
     --success-tint: #16301f;
   }
 }
