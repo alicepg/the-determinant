@@ -224,6 +224,24 @@ a:hover { color: var(--accent); }
   padding: 0;
   display: flex;
   align-items: center;
+  position: relative;
+}
+/* When the category links don't all fit, .nav ul scrolls horizontally
+   (see overflow-x: auto below) rather than wrapping — but with no visible
+   scrollbar, that looked like the last item was simply cut off. This fade
+   hints that there's more to scroll, without needing JavaScript to detect
+   scroll position. It's a fixed visual hint rather than a precise "you've
+   reached the end" indicator, which is a fine trade-off for a cue this
+   subtle. */
+.nav .wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, var(--paper) 75%);
+  pointer-events: none;
 }
 .nav ul {
   list-style: none;
@@ -1336,6 +1354,43 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
    RESPONSIVE
    ========================================================== */
 @media (max-width: 960px) {
+  /* Tablet / narrow-desktop window: there's still plenty of width here
+     (this isn't a phone), so keep the search box and subscribe button
+     inline and just let them shrink a bit here. The full-width stacked
+     treatment (below) is reserved for genuinely narrow/phone widths —
+     stacking too early made a merely-resized browser window look like a
+     cramped mobile layout. */
+  .utility .wrap { flex-wrap: wrap; row-gap: 8px; }
+  .site-search-input, .site-search-input:focus { width: 180px; }
+  .btn-subscribe { padding: 8px 16px; font-size: 12.5px; width: auto; }
+
+  .hero { grid-template-columns: 1fr; }
+  .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .sidebar { padding-left: 0; padding-top: 28px; }
+  .article-layout { grid-template-columns: 1fr; gap: 0; }
+  .read-next-sidebar { padding-top: 28px; }
+
+  .cards { grid-template-columns: 1fr; }
+  .card {
+    padding: 20px 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .card:first-child { border-top: 0; padding-top: 0; }
+  .card:last-child { padding-right: 0; }
+
+  .footer .cols { grid-template-columns: 1fr; gap: 22px; }
+
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .archive-list li { flex-direction: column; gap: 4px; }
+  .archive-meta { white-space: normal; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+
   /* Stack the utility bar before the edition line and search/subscribe
      start squeezing each other into an awkward two-line wrap. */
   .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
@@ -1367,32 +1422,6 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
     margin-top: -6px;
   }
 
-  .hero { grid-template-columns: 1fr; }
-  .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-  .sidebar { padding-left: 0; padding-top: 28px; }
-  .article-layout { grid-template-columns: 1fr; gap: 0; }
-  .read-next-sidebar { padding-top: 28px; }
-
-  .cards { grid-template-columns: 1fr; }
-  .card {
-    padding: 20px 0;
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .card:first-child { border-top: 0; padding-top: 0; }
-  .card:last-child { padding-right: 0; }
-
-  .footer .cols { grid-template-columns: 1fr; gap: 22px; }
-
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .archive-list li { flex-direction: column; gap: 4px; }
-  .archive-meta { white-space: normal; }
-}
-
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .wrap { padding: 0 16px; }
   .utility .edition { font-size: 12px; line-height: 1.4; }
   .masthead { padding-top: 20px; }
   .masthead-logo { width: 54px; height: 70px; }
