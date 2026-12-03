@@ -42,27 +42,6 @@ permalink: /archive/index.html
         </div>
         {% endif %}
         {% endfor %}
-
-        {# Op-Eds / other categories not in main list #}
-        {% set opeds = volArticles | byCategory("Op-Ed") %}
-        {% if opeds.length %}
-        <div class="archive-category">
-          <h3>Op-Ed</h3>
-          <ul class="archive-list">
-            {% for art in opeds %}
-            <li>
-              <a href="{{ art.url }}" class="archive-title-link">
-                <span class="archive-title">{{ art.data.title }}</span>
-              </a>
-              <span class="archive-meta">
-                <a href="/author/{{ art.data.author | authorSlug }}/">{{ art.data.author }}</a> ·
-                <time datetime="{{ art.data.date | dateISO }}">{{ art.data.date | dateDisplay }}</time>
-              </span>
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
       </div>
 
     </details>

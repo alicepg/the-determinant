@@ -6,16 +6,16 @@
 :root {
   --ink: #1f2124;
   --ink-soft: #55595f;
-  --ink-soft2: var(--ink-soft2);
+  --ink-soft2: #3c4045;
   --ink-faint: #8a8e94;
   --rule: #d9dadc;
   --rule-dark: #1A4D8F;
   --paper: #ffffff;
   --paper-tint: #f0f4f9;
-  --paper-card: var(--paper-card);
+  --paper-card: #f5f6f8;
   --accent: #014793;
-  --accent-tint: var(--accent-tint);
-  --success-tint: var(--success-tint);
+  --accent-tint: #e6ecf5;
+  --success-tint: #e3f3e8;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --maxw: 1200px;
@@ -36,8 +36,8 @@
   --paper: #16181b;
   --paper-tint: #1e2126;
   --paper-card: #232629;
-  --accent: #5b9fe6;
-  --accent-tint: #1d2a3a;
+  --accent: #4a8fdb;
+  --accent-tint: #16283b;
   --success-tint: #16301f;
 }
 @media (prefers-color-scheme: dark) {
@@ -51,8 +51,8 @@
     --paper: #16181b;
     --paper-tint: #1e2126;
     --paper-card: #232629;
-    --accent: #5b9fe6;
-    --accent-tint: #1d2a3a;
+    --accent: #4a8fdb;
+    --accent-tint: #16283b;
     --success-tint: #16301f;
   }
 }
@@ -647,7 +647,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 
 /* ---------- Page header (archive, team, etc.) ---------- */
 .page-header {
-  padding: 28px 0 24px;
+  padding: 28px 0 16px;
   margin-bottom: 8px;
 }
 .page-header h1 {
@@ -880,6 +880,7 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 }
 .footer ul { list-style: none; margin: 0; padding: 0; }
 .footer li { margin-bottom: 6px; }
+.footer-link-muted { color: var(--ink-faint) !important; }
 .footer .legal {
   border-top: 1px solid var(--rule);
   padding-top: 16px;
@@ -905,6 +906,50 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
   cursor: pointer;
 }
 .sub-form button:hover { background: var(--accent); border-color: var(--accent); }
+
+/* ---------- About / Contact pages ---------- */
+.about-content {
+  max-width: 720px;
+  padding-bottom: 48px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.about-content p { margin: 0 0 20px; }
+.about-content h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 36px 0 14px;
+}
+.about-content h2:first-child { margin-top: 0; }
+.about-content a { color: var(--accent); }
+
+.contact-form { max-width: 480px; margin-top: 8px; }
+.contact-form-row { margin-bottom: 18px; }
+.contact-form-row label {
+  display: block;
+  font: 600 12.5px var(--sans);
+  letter-spacing: .03em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.contact-form-row input,
+.contact-form-row select,
+.contact-form-row textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--rule-dark);
+  font: 15px var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+.contact-form-row textarea { resize: vertical; }
+.contact-form .btn-subscribe {
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  font: 600 12px/1 var(--sans);
+}
 
 /* ==========================================================
    ARTICLE PAGE
@@ -1293,21 +1338,34 @@ figure.featured figcaption em { color: var(--ink-faint); font-style: normal; }
 @media (max-width: 960px) {
   /* Stack the utility bar before the edition line and search/subscribe
      start squeezing each other into an awkward two-line wrap. */
-  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; position: relative; }
+  .utility .wrap { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
   .utility-right { width: 100%; flex-direction: column; align-items: stretch; }
   .site-search-input, .site-search-input:focus { width: 100%; }
   .search-results, .search-empty { left: 0; right: 0; width: auto; }
   .btn-subscribe { width: 100%; text-align: center; }
 
-  /* Pin the theme toggle to the top-right corner, level with the edition
-     line (Archive / Our Team), instead of letting it fall into the
-     stacked search/subscribe column below. */
-  .theme-toggle {
-    position: absolute;
-    top: 10px;
-    right: 0;
+  /* On narrow screens there isn't room for the utility line, all four nav
+     links and the toggle on one row. Rather than let the toggle wrap onto
+     its own stray line wherever it happens to land, pin it deliberately
+     next to the edition text on the first line, and force the nav links
+     onto their own full-width second line below. */
+  .utility .edition {
+    width: 100%;
+    padding-right: 0;
+    row-gap: 6px;
   }
-  .utility .edition { padding-right: 44px; }
+  .utility .edition strong {
+    order: 1;
+  }
+  .utility .theme-toggle {
+    order: 2;
+    margin-left: auto;
+  }
+  .utility-nav {
+    order: 3;
+    width: 100%;
+    margin-top: -6px;
+  }
 
   .hero { grid-template-columns: 1fr; }
   .cover { padding-right: 0; border-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }

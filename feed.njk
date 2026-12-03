@@ -1,0 +1,33 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+{%- set articles = collections.articles | publishedOnly | sortByDate | limit(30) -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ settings.siteTitle }}</title>
+    <link>{{ settings.siteUrl }}/</link>
+    <atom:link href="{{ settings.siteUrl }}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>{{ settings.tagline }}</description>
+    <language>en</language>
+    {%- if articles.length %}
+    <lastBuildDate>{{ articles[0].data.date | dateISO }}T00:00:00Z</lastBuildDate>
+    {%- endif %}
+    {%- for art in articles %}
+    <item>
+      <title>{{ art.data.title }}</title>
+      <link>{{ settings.siteUrl }}{{ art.url }}</link>
+      <guid isPermaLink="true">{{ settings.siteUrl }}{{ art.url }}</guid>
+      <pubDate>{{ art.data.date | dateISO }}T00:00:00Z</pubDate>
+      {%- if art.data.author %}
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">{{ art.data.author }}</dc:creator>
+      {%- endif %}
+      {%- if art.data.category %}
+      <category>{{ art.data.category }}</category>
+      {%- endif %}
+      <description>{{ art.data.excerpt | escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

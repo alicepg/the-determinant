@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: "Contact"
+permalink: /contact/index.html
+---
+<main class="wrap">
+
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p class="page-lead">Have a story idea, a correction, or want to write for {{ settings.siteTitle }}? We'd love to hear from you.</p>
+  </div>
+
+  <div class="about-content">
+    <h2>Want to write for us?</h2>
+    <p>We welcome contributions from students across the Master of Public Health Science, Master of Global Health, and Master of Biostatistics programmes — reporting, research write-ups, opinion pieces, interviews and more. Get in touch below and we'll send over our submission guidelines, style guide and upcoming deadlines.</p>
+
+    <h2>Other inquiries</h2>
+    <p>For corrections, general questions, or anything else, use the form below or email us directly at <a href="mailto:{{ settings.contactEmail }}">{{ settings.contactEmail }}</a>.</p>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); this.innerHTML='<p>Thanks for reaching out — we\'ll get back to you soon.</p>';">
+      <div class="contact-form-row">
+        <label for="contact-name">Name</label>
+        <input type="text" id="contact-name" name="name" required>
+      </div>
+      <div class="contact-form-row">
+        <label for="contact-email">Email</label>
+        <input type="email" id="contact-email" name="email" placeholder="you@student.gu.se" required>
+      </div>
+      <div class="contact-form-row">
+        <label for="contact-reason">What's this about?</label>
+        <select id="contact-reason" name="reason">
+          <option>I'd like to write for you</option>
+          <option>Correction or feedback on an article</option>
+          <option>General question</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="contact-form-row">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn-subscribe">Send Message</button>
+      <p style="font-size:12.5px;margin-top:8px;color:var(--ink-faint);">(Form backend not yet connected — email {{ settings.contactEmail }} directly for now.)</p>
+    </form>
+  </div>
+
+</main>
