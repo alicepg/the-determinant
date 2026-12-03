@@ -41,8 +41,31 @@ content:
       - name: subscribeFormUrl
         label: "Subscribe Form URL (leave blank to show placeholder form)"
         type: string
+      - name: siteUrl
+        label: "Site URL (used for the RSS feed and social sharing links — no trailing slash)"
+        type: string
 
-  # ── 2. Team members ────────────────────────────────────────────────────────
+  # ── 2. About page ────────────────────────────────────────────────────────
+  - name: about
+    label: "About Page"
+    type: file
+    path: data/about.json
+    format: json
+    fields:
+      - name: intro
+        label: "Intro paragraph (mission statement)"
+        type: text
+      - name: whoWeAre
+        label: "\"Who we are\" paragraph"
+        type: text
+      - name: whatWePublish
+        label: "\"What we publish\" paragraph"
+        type: text
+      - name: getInvolved
+        label: "\"Get involved\" paragraph (the page automatically adds a \"Get in touch\" link right after this text, so end it without a full stop)"
+        type: text
+
+  # ── 3. Team members ────────────────────────────────────────────────────────
   - name: team
     label: "Team Members"
     type: file
@@ -72,7 +95,7 @@ content:
             label: "Display Order (1 = first)"
             type: number
 
-  # ── 3. Articles collection ─────────────────────────────────────────────────
+  # ── 4. Articles collection ─────────────────────────────────────────────────
   - name: articles
     label: Articles
     type: collection
@@ -103,11 +126,15 @@ content:
         label: "Volume (e.g. Vol. 1 - Autumn 2026)"
         type: string
       - name: topics
-        label: "Topics / Tags (optional — pick any that apply; shown as clickable #tags at the end of the article)"
+        label: "Topics / Tags (optional — pick any that apply, max 3; shown as clickable #tags at the end of the article)"
         type: select
-        list: true
         options:
+          multiple: true
+          max: 3
           values:
+            - "ECoSGP"
+            - "SAKS"
+            - "Sahlgrenska"
             - "Epidemiology"
             - "Global Health"
             - "Biostatistics"
@@ -122,10 +149,35 @@ content:
             - "Maternal & Child Health"
             - "Health Systems"
             - "One Health"
+            - "Health Technology"
+            - "Vaccines & Immunization"
+            - "Nutrition"
+            - "Health Statistics"
+            - "Global Health Governance"
+            - "Climate & Health"
+            - "Pandemic Preparedness"
+            - "Health Workforce"
+            - "Reproductive Health"
+            - "Migrant & Refugee Health"
+            - "Disability & Accessibility"
+            - "LGBTQ+ Health"
+            - "Aging & Elderly Health"
+            - "Pharma & Drug Policy"
+            - "Food Systems & Public Health"
+            - "Urban Health"
+            - "Career Advice"
+            - "Student Wellbeing"
+            - "Alumni Stories"
+            - "Internships & Placements"
+            - "Study Abroad / Exchange"
+            - "Thesis & Dissertation Life"
+            - "Scholarships & Funding"
+            - "Campus Life"
+            - "Conferences & Events"
+            - "Book/Media Review"
             - "Research"
             - "News"
             - "Opinion"
-            - "Campus Life"
             - "Interview"
       - name: date
         label: "Publication Date"
