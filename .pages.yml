@@ -26,6 +26,9 @@ content:
       - name: issueSubtitle
         label: "Issue Subtitle (e.g. Issue 1 · Autumn 2026)"
         type: string
+      - name: currentVolume
+        label: "Current Volume (must match the \"Volume\" field on articles exactly, e.g. Vol. 1 - Autumn 2026 — the homepage only shows articles from this volume; older volumes stay visible on their own article page and category archive page, just not the homepage)"
+        type: string
       - name: contactEmail
         label: "Contact Email (shown in the footer, used for Contact and Write for Us links)"
         type: string

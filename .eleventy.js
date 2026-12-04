@@ -28,6 +28,13 @@ module.exports = function (eleventyConfig) {
     arr.filter((a) => a.data.author === authorName)
   );
 
+  // Filter by volume/issue (exact match against the article's own "volume"
+  // field, e.g. "Vol. 1 - Autumn 2026") — used by the homepage to only show
+  // the current issue's articles in each category section.
+  eleventyConfig.addFilter("byVolume", (arr, vol) =>
+    arr.filter((a) => a.data.volume === vol)
+  );
+
   // Turn an author's name into the same slug used for /author/{slug}/
   // (keep in sync with slugify() in data/authors.js)
   eleventyConfig.addFilter("authorSlug", (name) => {

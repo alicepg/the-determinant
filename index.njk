@@ -2,9 +2,22 @@
 layout: base.njk
 ---
 {# ── Gather and sort published articles ────────────────────────────────── #}
+{# The ENTIRE homepage — cover story, "Latest & Op-Eds" sidebar, and all six
+   category sections — only pulls from the current volume/issue (set in
+   Magazine Settings → "Current Volume" in PagesCMS). Once that's updated for
+   a new issue, every older-volume article stops appearing on the homepage
+   automatically — they remain fully visible on their own article page and on
+   their category's full archive page (/category/{id}/). #}
 {% set allArticles = collections.articles | publishedOnly | sortByDate %}
-{% set cover = allArticles | coverStory %}
-{% set latestItems = allArticles | excludeUrl(cover.url) | limit(5) %}
+{% set volumeFiltered = allArticles | byVolume(settings.currentVolume) if settings.currentVolume else allArticles %}
+{# Safety net: right after "Current Volume" is updated for a new issue, there
+   may be a short gap before any article is tagged with that new volume yet
+   — falling back to all articles here (instead of an empty homepage, or a
+   broken cover story with nothing to show) keeps the site working normally
+   until the first new-volume article is published. #}
+{% set currentVolumeArticles = volumeFiltered if volumeFiltered.length else allArticles %}
+{% set cover = currentVolumeArticles | coverStory %}
+{% set latestItems = currentVolumeArticles | excludeUrl(cover.url) | limit(5) %}
 
 <main class="wrap">
 
@@ -61,7 +74,7 @@ layout: base.njk
   {# The "featured" layout (one lead + a stacked side column) has room for a
      4th article before it gets crowded; "grid" and "compact" stay capped at
      3 as before. #}
-  {% set catArticles = allArticles | byCategory(cat.slug) | limit(4 if layoutIndex == 0 else 3) %}
+  {% set catArticles = currentVolumeArticles | byCategory(cat.slug) | limit(4 if layoutIndex == 0 else 3) %}
   {% if catArticles.length %}
   <section class="category layout-{{ 'featured' if layoutIndex == 0 else ('compact' if layoutIndex == 2 else 'grid') }}" id="{{ cat.id }}">
     <div class="section-head">
