@@ -740,7 +740,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
    room than the stories next to it. */
 .cards-featured {
   display: grid;
-  grid-template-columns: 50fr 50fr;
+  grid-template-columns: 36fr 64fr;
   gap: 36px;
 }
 /* Wider than a true 16:9 so the lead image stays shorter — this layout's
@@ -750,7 +750,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
    (.card-img) and the gradient placeholder shown when an article has none
    (.ph), since articles without a cover image use the placeholder instead. */
 .card-lead .card-img,
-.card-lead .ph { aspect-ratio: 2.4 / 1; }
+.card-lead .ph { aspect-ratio: 4 / 3; }
 .card-lead h3 {
   font-size: 22px;
   line-height: 1.2;
@@ -784,7 +784,11 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .card-side .card-img,
 .card-side .ph {
   flex: none;
-  width: 96px;
+  /* Was 96px — now that the lead column is narrower, the side column has
+     more width to work with than before, so these were floating in a lot
+     of empty space next to a small thumbnail. Bigger thumbnail + bigger
+     text below gives the side stories more visual weight to match. */
+  width: 140px;
   aspect-ratio: 1 / 1;
   border-radius: 6px;
 }
@@ -795,11 +799,20 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .card-side .tag { margin-top: 0; }
 .card-side h3 {
-  font-size: 15.5px;
+  font-size: 18px;
   line-height: 1.25;
   margin: 2px 0 6px;
 }
-.card-side .byline { font-size: 12.5px; margin-bottom: 0; }
+.card-side .byline { font-size: 13px; margin-bottom: 0; }
+.card-side .summary {
+  font-size: 14px;
+  color: var(--ink-soft2);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 /* ---------- Homepage-only section layout: "compact" ----------
    A tighter, faster-reading horizontal list — small square thumbnail,
