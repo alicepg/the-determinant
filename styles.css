@@ -743,15 +743,25 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
   grid-template-columns: 50fr 50fr;
   gap: 36px;
 }
-.card-lead .card-img { aspect-ratio: 16 / 9; }
+/* Wider than a true 16:9 so the lead image stays shorter — this layout's
+   whole section was running noticeably taller than the other two homepage
+   layouts (compact especially), and the lead image was the single biggest
+   contributor to that extra height. Covers both a real cover image
+   (.card-img) and the gradient placeholder shown when an article has none
+   (.ph), since articles without a cover image use the placeholder instead. */
+.card-lead .card-img,
+.card-lead .ph { aspect-ratio: 2.4 / 1; }
 .card-lead h3 {
-  font-size: 23px;
+  font-size: 22px;
   line-height: 1.2;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .card-lead .summary {
-  font-size: 16px;
-  -webkit-line-clamp: 3;
+  font-size: 15.5px;
+  /* Was 3 lines — trimmed to 2 along with the image, so this layout's total
+     height sits closer to the other two layouts instead of towering over
+     them. */
+  -webkit-line-clamp: 2;
 }
 .cards-featured-side {
   display: flex;
