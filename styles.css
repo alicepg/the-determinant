@@ -1121,7 +1121,12 @@ details[open] .archive-toggle-icon::after { opacity: 0; }
 .footer {
   background: var(--paper-tint);
   border-top: 3px solid var(--rule-dark);
-  padding: 36px 0 28px;
+  /* The section right above the footer already ends with its own 44px of
+     bottom padding, so the footer's own top padding was stacking on top of
+     that and leaving "Subscribe to the Monthly Issue" / Sections / About
+     sitting much further from the blue line than intended. Trimmed down
+     since the gap above it is already doing most of the work. */
+  padding: 18px 0 28px;
   font-size: 14px;
   color: var(--ink-soft);
 }
