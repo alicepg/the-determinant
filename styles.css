@@ -740,7 +740,7 @@ section[id], #top { scroll-margin-top: calc(var(--nav-h) + 8px); }
    room than the stories next to it. */
 .cards-featured {
   display: grid;
-  grid-template-columns: 36fr 64fr;
+  grid-template-columns: 40fr 60fr;
   gap: 36px;
 }
 /* Wider than a true 16:9 so the lead image stays shorter — this layout's
