@@ -148,7 +148,11 @@
     <a href="/" class="masthead-inner">
       <img src="/images/ecosgp-logo.png" alt="EcoSGP logo" class="masthead-logo">
       <div class="masthead-text">
-        <h1>The<br>Determinant</h1>
+        {# Was hardcoded as "The<br>Determinant" — editing "Magazine Name" in
+           PagesCMS changed the <title> tag and other metadata, but not this
+           visible heading. Now splits the title at its last space so a
+           two-word name still breaks onto two lines the same way. #}
+        <h1>{{ settings.siteTitle | splitLastWord | safe }}</h1>
         <p class="tagline">{{ settings.tagline }}</p>
       </div>
     </a>

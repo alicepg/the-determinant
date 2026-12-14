@@ -133,6 +133,16 @@ module.exports = function (eleventyConfig) {
   // hand-written JSON templates, e.g. search-index.njk)
   eleventyConfig.addFilter("jsonStringify", (val) => JSON.stringify(val));
 
+  // Splits a site title into two lines at its last space, for the masthead
+  // heading (e.g. "The Determinant" -> "The<br>Determinant"). A title with
+  // no space is returned as-is on a single line.
+  eleventyConfig.addFilter("splitLastWord", (str) => {
+    if (!str) return "";
+    const i = str.lastIndexOf(" ");
+    if (i === -1) return str;
+    return str.slice(0, i) + "<br>" + str.slice(i + 1);
+  });
+
   // ── Config ────────────────────────────────────────────────────────────────
   return {
     dir: {
